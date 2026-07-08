@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+/* Global Cascading Dark Mode Overrides for Perfect Readability & Contrast */
+.dark {
+  color-scheme: dark;
+}
+
+/* Base Card & Container Elements */
+.dark .bg-white {
+  background-color: #111827; /* gray-900 */
+}
+
+.dark .bg-gray-50 {
+  background-color: #1f2937; /* gray-800 */
+}
+
+.dark .bg-gray-50\/50 {
+  background-color: rgba(31, 41, 55, 0.4);
+}
+
+.dark .bg-gray-50\/80 {
+  background-color: rgba(31, 41, 55, 0.7);
+}
+
+/* Borders */
+.dark .border-gray-50 {
+  border-color: #1f2937; /* gray-800 */
+}
+
+.dark .border-gray-100 {
+  border-color: #1f2937; /* gray-800 */
+}
+
+.dark .border-gray-150 {
+  border-color: #1f2937; /* gray-800 */
+}
+
+.dark .border-gray-200 {
+  border-color: #374151; /* gray-700 */
+}
+
+/* Typography Hierarchy */
+.dark .text-gray-900 {
+  color: #f9fafb; /* gray-50 */
+}
+
+.dark .text-gray-800 {
+  color: #f3f4f6; /* gray-100 */
+}
+
+.dark .text-gray-700 {
+  color: #e5e7eb; /* gray-200 */
+}
+
+.dark .text-gray-600 {
+  color: #d1d5db; /* gray-300 */
+}
+
+.dark .text-gray-500 {
+  color: #9ca3af; /* gray-400 */
+}
+
+.dark .text-gray-450 {
+  color: #9ca3af; /* gray-400 */
+}
+
+.dark .text-gray-400 {
+  color: #6b7280; /* gray-500 */
+}
+
+/* Form Fields & Textareas */
+.dark textarea {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+  color: #f3f4f6 !important;
+}
+
+.dark textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Custom Interactive Feedback Boxes */
+.dark .bg-amber-50\/40 {
+  background-color: rgba(245, 158, 11, 0.05) !important;
+}
+
+.dark .border-amber-100 {
+  border-color: rgba(245, 158, 11, 0.2) !important;
+}
+
+.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+}
+
+.dark .text-amber-800 {
+  color: #fbbf24 !important;
+}
+
+.dark .text-amber-900 {
+  color: #fef08a !important;
+}
+
+/* Ensure checklists have beautiful interactive states */
+.dark .bg-emerald-50\/20 {
+  background-color: rgba(16, 185, 129, 0.05) !important;
+}
+
+.dark .border-emerald-150 {
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+.dark .text-emerald-800 {
+  color: #34d399 !important;
+}
+
+.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+}
+
+.dark .border-emerald-100 {
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+
