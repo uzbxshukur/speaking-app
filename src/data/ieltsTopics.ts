@@ -17,16 +17,30 @@ export interface IELTSUpgrade {
   context: string;
 }
 
+export interface IELTSUsefulExpression {
+  expression: string;
+  example: string;
+}
+
+export interface IELTSCueCard {
+  title: string;
+  bulletPoints: string[];
+}
+
 export interface IELTSTopic {
   id: number;
   title: string;
   icon: string; // Used to map to Lucide icons
-  color: string; // Tailind class for styling cards
+  color: string; // Tailwind class for styling cards
   questionTypes: string[];
   vocabulary: IELTSWord[];
   idioms: IELTSIdiom[];
   upgrades: IELTSUpgrade[];
-  questions: string[];
+  usefulExpressions: IELTSUsefulExpression[];
+  part1Questions: string[];
+  part2CueCard: IELTSCueCard;
+  part3Questions: string[];
+  questions: string[]; // Full combined list
 }
 
 export const ieltsTopics: IELTSTopic[] = [
@@ -51,12 +65,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "very hot", replacement: "scorching / unprecedented heatwaves", context: "Talking about summer or climate." },
       { original: "save animals", replacement: "preserve endangered species", context: "Talking about wildlife." }
     ],
+    usefulExpressions: [
+      { expression: "a pressing issue", example: "Climate change is a pressing issue that requires immediate action." },
+      { expression: "raise public awareness", example: "Campaigns like this are essential to raise public awareness about pollution." },
+      { expression: "make a conscious effort to...", example: "I try to make a conscious effort to reduce my plastic use." },
+      { expression: "the impact on the environment", example: "We need to consider the impact on the environment before making decisions." },
+      { expression: "sustainable alternatives", example: "There are many sustainable alternatives to single-use plastics now." },
+      { expression: "From my perspective,...", example: "From my perspective, governments should invest more in renewable energy." },
+      { expression: "a significant contribution", example: "Even small actions can make a significant contribution to protecting nature." },
+      { expression: "it's a real concern", example: "Air quality in big cities is a real concern for many people." }
+    ],
+    part1Questions: [
+      "Are you concerned about the environment?",
+      "What do you think is the most serious environmental problem today?",
+      "Do you think individuals can make a difference to the environment?",
+      "Have you ever taken part in any environmental activities?",
+      "Do you recycle things at home?",
+      "What kind of pollution is most common in your city?",
+      "Do you think the weather has changed in your country in recent years?",
+      "Would you like to live in a place with lots of nature?",
+      "Do you think people in your country care about protecting the environment?",
+      "What do you think the government should do to protect nature?",
+      "Do you enjoy spending time in natural places like parks or forests?",
+      "Is there any environmental issue you feel particularly strongly about?"
+    ],
+    part2CueCard: {
+      title: "Describe an environmental problem that you think is important.",
+      bulletPoints: [
+        "what the problem is",
+        "what causes it",
+        "what effects it has",
+        "and explain why you think it's important to solve it."
+      ]
+    },
+    part3Questions: [
+      "Why do you think some people don't care about environmental issues?",
+      "Should environmental education be compulsory in schools? Why/Why not?",
+      "What role should large companies play in protecting the environment?",
+      "How has technology helped or harmed the environment?",
+      "Do you think the environmental situation will improve in the future?"
+    ],
     questions: [
-      "What are the main environmental problems in your country?",
-      "What can individuals do to help protect the environment?",
-      "Do you think climate change is a serious issue? Why?",
-      "Are there any national parks or nature reserves in your country?",
-      "What is the government doing to tackle pollution?"
+      "Are you concerned about the environment?",
+      "What do you think is the most serious environmental problem today?",
+      "Do you think individuals can make a difference to the environment?",
+      "Have you ever taken part in any environmental activities?",
+      "Do you recycle things at home?",
+      "What kind of pollution is most common in your city?",
+      "Do you think the weather has changed in your country in recent years?",
+      "Would you like to live in a place with lots of nature?",
+      "Do you think people in your country care about protecting the environment?",
+      "What do you think the government should do to protect nature?",
+      "Do you enjoy spending time in natural places like parks or forests?",
+      "Is there any environmental issue you feel particularly strongly about?",
+      "Describe an environmental problem that you think is important.",
+      "Why do you think some people don't care about environmental issues?",
+      "Should environmental education be compulsory in schools? Why/Why not?",
+      "What role should large companies play in protecting the environment?",
+      "How has technology helped or harmed the environment?",
+      "Do you think the environmental situation will improve in the future?"
     ]
   },
   {
@@ -80,12 +147,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "like my father", replacement: "look up to / take after my father", context: "Talking about family traits." },
       { original: "get along", replacement: "maintain a harmonious relationship with", context: "Talking about colleagues or friends." }
     ],
-    questions: [
-      "How important is family in your culture?",
-      "What makes a good friend?",
-      "How has technology changed the way people maintain relationships?",
+    usefulExpressions: [
+      { expression: "a close-knit family", example: "We're a close-knit family and we always support each other." },
+      { expression: "someone I can rely on", example: "My best friend is someone I can rely on in any situation." },
+      { expression: "we get on really well", example: "We get on really well despite having very different personalities." },
+      { expression: "maintain a strong bond", example: "We make an effort to maintain a strong bond even though we live far apart." },
+      { expression: "have a lot in common", example: "We have a lot in common, which is why we became friends so quickly." },
+      { expression: "drift apart", example: "It's sad but sometimes friends drift apart as they get older." },
+      { expression: "a supportive environment", example: "My family has always provided a supportive environment for me." },
+      { expression: "What stands out most about...", example: "What stands out most about my relationship with my sister is how much we trust each other." }
+    ],
+    part1Questions: [
+      "Do you have a large family or a small family?",
+      "How often do you see your extended family?",
+      "Who are you closest to in your family?",
       "Do you prefer spending time with family or friends?",
-      "What qualities do you value most in a person?"
+      "What do you usually do when you meet up with friends?",
+      "Do you have friends from different countries?",
+      "How do you stay in touch with your friends?",
+      "What qualities do you look for in a friend?",
+      "Do you think it's easy to make friends as an adult?",
+      "Do you get along well with your neighbours?",
+      "Have you ever fallen out with a close friend?",
+      "What makes a good family relationship?"
+    ],
+    part2CueCard: {
+      title: "Describe a close friend you have known for a long time.",
+      bulletPoints: [
+        "who this person is",
+        "how you met",
+        "what you usually do together",
+        "and explain why you value this friendship."
+      ]
+    },
+    part3Questions: [
+      "Why do some friendships last a lifetime while others don't?",
+      "How has technology changed the way people make and maintain friends?",
+      "Is it important to have friends who are different from you?",
+      "Do you think people can be friends with their colleagues?",
+      "What qualities are most important in a long-term friendship?"
+    ],
+    questions: [
+      "Do you have a large family or a small family?",
+      "How often do you see your extended family?",
+      "Who are you closest to in your family?",
+      "Do you prefer spending time with family or friends?",
+      "What do you usually do when you meet up with friends?",
+      "Do you have friends from different countries?",
+      "How do you stay in touch with your friends?",
+      "What qualities do you look for in a friend?",
+      "Do you think it's easy to make friends as an adult?",
+      "Do you get along well with your neighbours?",
+      "Have you ever fallen out with a close friend?",
+      "What makes a good family relationship?",
+      "Describe a close friend you have known for a long time.",
+      "Why do some friendships last a lifetime while others don't?",
+      "How has technology changed the way people make and maintain friends?",
+      "Is it important to have friends who are different from you?",
+      "Do you think people can be friends with their colleagues?",
+      "What qualities are most important in a long-term friendship?"
     ]
   },
   {
@@ -109,12 +229,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "easy subject", replacement: "straightforward / intellectually accessible", context: "Describing school subjects." },
       { original: "hard test", replacement: "challenging / demanding examination", context: "Describing exams." }
     ],
+    usefulExpressions: [
+      { expression: "a well-rounded education", example: "Schools should aim to provide a well-rounded education." },
+      { expression: "develop critical thinking skills", example: "A good education helps you develop critical thinking skills." },
+      { expression: "practical application", example: "It's important to understand the practical application of what you learn." },
+      { expression: "an invaluable experience", example: "Studying abroad was an invaluable experience for me." },
+      { expression: "lifelong learning", example: "I believe in lifelong learning and I'm always trying to pick up new skills." },
+      { expression: "tailor to individual needs", example: "Education should be tailored to individual needs as much as possible." },
+      { expression: "I'm inclined to believe that...", example: "I'm inclined to believe that experience is more valuable than qualifications." },
+      { expression: "a solid foundation", example: "A good primary education provides a solid foundation for the future." }
+    ],
+    part1Questions: [
+      "Did you enjoy school when you were a child?",
+      "What was your favourite subject at school?",
+      "Who was your favourite teacher? Why?",
+      "Do you think homework is important?",
+      "Are you still studying now?",
+      "Do you prefer studying alone or with other people?",
+      "What do you think is the most important subject for children to learn?",
+      "Should students be taught practical skills at school?",
+      "How has education changed since your parents were at school?",
+      "Do you think university education is essential for success?",
+      "What's the best way to learn a new skill?",
+      "Do you think online learning is as effective as traditional learning?"
+    ],
+    part2CueCard: {
+      title: "Describe a teacher who had a positive influence on your life.",
+      bulletPoints: [
+        "who this teacher was",
+        "what subject they taught",
+        "what they did that was special",
+        "and explain why they were so influential."
+      ]
+    },
+    part3Questions: [
+      "Do you think the education system in your country prepares students well for work?",
+      "Should students be allowed to choose their own subjects?",
+      "What role should parents play in their children's education?",
+      "How will technology change education in the future?",
+      "Is it better to specialise early or get a broad education?"
+    ],
     questions: [
-      "What is the education system like in your country?",
-      "Should university education be free for everyone?",
-      "How has online learning changed education?",
-      "What subjects do you think are most important for children to learn?",
-      "Is it better to study alone or in a group?"
+      "Did you enjoy school when you were a child?",
+      "What was your favourite subject at school?",
+      "Who was your favourite teacher? Why?",
+      "Do you think homework is important?",
+      "Are you still studying now?",
+      "Do you prefer studying alone or with other people?",
+      "What do you think is the most important subject for children to learn?",
+      "Should students be taught practical skills at school?",
+      "How has education changed since your parents were at school?",
+      "Do you think university education is essential for success?",
+      "What's the best way to learn a new skill?",
+      "Do you think online learning is as effective as traditional learning?",
+      "Describe a teacher who had a positive influence on your life.",
+      "Do you think the education system in your country prepares students well for work?",
+      "Should students be allowed to choose their own subjects?",
+      "What role should parents play in their children's education?",
+      "How will technology change education in the future?",
+      "Is it better to specialise early or get a broad education?"
     ]
   },
   {
@@ -138,12 +311,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "get a job", replacement: "secure employment / land a position", context: "Talking about career entry." },
       { original: "boss", replacement: "employer / supervisor / executive", context: "Talking about management." }
     ],
+    usefulExpressions: [
+      { expression: "a demanding job", example: "I have a demanding job, but I find it very rewarding." },
+      { expression: "strike a healthy work-life balance", example: "It's important to strike a healthy work-life balance." },
+      { expression: "career prospects", example: "I chose this field because of the excellent career prospects." },
+      { expression: "gain valuable experience", example: "My first job helped me gain valuable experience." },
+      { expression: "job satisfaction", example: "Job satisfaction is more important to me than a high salary." },
+      { expression: "work under pressure", example: "I've learned to work under pressure and meet tight deadlines." },
+      { expression: "a steep learning curve", example: "Starting a new job always involves a steep learning curve." },
+      { expression: "I'd argue that...", example: "I'd argue that creativity is just as important as technical skills." }
+    ],
+    part1Questions: [
+      "Do you work or are you a student?",
+      "What do you do for a living?",
+      "Do you enjoy your job?",
+      "What do you like most about your work?",
+      "What's a typical day like for you at work?",
+      "Would you like to change your job in the future?",
+      "Do you think it's important to have a job you enjoy?",
+      "Is it better to work for a big company or a small one?",
+      "Do you think people work too hard nowadays?",
+      "Would you like to start your own business one day?",
+      "What skills are most important for success in the workplace?",
+      "Do you think people will work less in the future?"
+    ],
+    part2CueCard: {
+      title: "Describe a job you would like to try in the future.",
+      bulletPoints: [
+        "what the job is",
+        "what skills it requires",
+        "why you are interested in it",
+        "and explain whether you think you would be good at it."
+      ]
+    },
+    part3Questions: [
+      "Why do some people change careers multiple times in their life?",
+      "Will artificial intelligence replace many jobs in the future?",
+      "Should university education focus on preparing students for specific careers?",
+      "What makes a good leader in the workplace?",
+      "Is it better to work from home or in an office?"
+    ],
     questions: [
-      "What job do you hope to have in the future?",
-      "Is it better to work for a large company or a small one?",
-      "How has the economy in your country changed in recent years?",
-      "What skills are important for getting a good job?",
-      "Do you think people should change jobs frequently?"
+      "Do you work or are you a student?",
+      "What do you do for a living?",
+      "Do you enjoy your job?",
+      "What do you like most about your work?",
+      "What's a typical day like for you at work?",
+      "Would you like to change your job in the future?",
+      "Do you think it's important to have a job you enjoy?",
+      "Is it better to work for a big company or a small one?",
+      "Do you think people work too hard nowadays?",
+      "Would you like to start your own business one day?",
+      "What skills are most important for success in the workplace?",
+      "Do you think people will work less in the future?",
+      "Describe a job you would like to try in the future.",
+      "Why do some people change careers multiple times in their life?",
+      "Will artificial intelligence replace many jobs in the future?",
+      "Should university education focus on preparing students for specific careers?",
+      "What makes a good leader in the workplace?",
+      "Is it better to work from home or in an office?"
     ]
   },
   {
@@ -167,12 +393,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "very fast", replacement: "at an unprecedented pace / rapidly evolving", context: "Talking about tech growth." },
       { original: "change lives", replacement: "fundamentally alter our daily routines", context: "Talking about technology's impact." }
     ],
+    usefulExpressions: [
+      { expression: "an integral part of daily life", example: "Technology has become an integral part of daily life." },
+      { expression: "stay connected", example: "Social media helps me stay connected with friends and family." },
+      { expression: "rapid pace of change", example: "The rapid pace of change in technology can be overwhelming." },
+      { expression: "a double-edged sword", example: "Social media is a double-edged sword – it connects us but also has downsides." },
+      { expression: "rely heavily on...", example: "I rely heavily on my phone for everything from work to entertainment." },
+      { expression: "digital literacy", example: "Digital literacy is becoming increasingly important in the workplace." },
+      { expression: "has revolutionised the way we...", example: "The internet has revolutionised the way we access information." },
+      { expression: "It strikes me that...", example: "It strikes me that people are becoming more dependent on technology." }
+    ],
+    part1Questions: [
+      "How often do you use the internet?",
+      "What do you use your smartphone for most?",
+      "Do you think you spend too much time on screens?",
+      "What's your favourite app? Why?",
+      "Do you prefer watching TV or streaming online?",
+      "How has technology changed the way you communicate?",
+      "Do you think social media has a positive or negative effect on society?",
+      "Are you interested in new technology?",
+      "What piece of technology could you not live without?",
+      "Do you think children should have limited screen time?",
+      "How do you stay up to date with news?",
+      "Do you think technology makes life easier or more complicated?"
+    ],
+    part2CueCard: {
+      title: "Describe a piece of technology that you find very useful.",
+      bulletPoints: [
+        "what it is",
+        "how you use it",
+        "why you find it useful",
+        "and explain how it has changed your life."
+      ]
+    },
+    part3Questions: [
+      "Do you think technology makes people more isolated from each other?",
+      "Should governments regulate the use of artificial intelligence?",
+      "How has technology affected the way young people learn?",
+      "Will technology solve the world's biggest problems?",
+      "What are the dangers of relying too much on technology?"
+    ],
     questions: [
-      "How has technology changed the way people communicate?",
-      "What are the advantages and disadvantages of social media?",
-      "Do you think people rely too much on their smartphones?",
-      "How has the internet changed the way we get news?",
-      "What new technology has had the biggest impact on our lives?"
+      "How often do you use the internet?",
+      "What do you use your smartphone for most?",
+      "Do you think you spend too much time on screens?",
+      "What's your favourite app? Why?",
+      "Do you prefer watching TV or streaming online?",
+      "How has technology changed the way you communicate?",
+      "Do you think social media has a positive or negative effect on society?",
+      "Are you interested in new technology?",
+      "What piece of technology could you not live without?",
+      "Do you think children should have limited screen time?",
+      "How do you stay up to date with news?",
+      "Do you think technology makes life easier or more complicated?",
+      "Describe a piece of technology that you find very useful.",
+      "Do you think technology makes people more isolated from each other?",
+      "Should governments regulate the use of artificial intelligence?",
+      "How has technology affected the way young people learn?",
+      "Will technology solve the world's biggest problems?",
+      "What are the dangers of relying too much on technology?"
     ]
   },
   {
@@ -196,12 +475,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "good food", replacement: "a nutrient-rich diet / balanced nutrition", context: "Talking about eating habits." },
       { original: "stressed", replacement: "overwhelmed by pressure / highly stressed", context: "Talking about mental state." }
     ],
-    questions: [
+    usefulExpressions: [
+      { expression: "adopt a healthier lifestyle", example: "I've been trying to adopt a healthier lifestyle recently." },
+      { expression: "maintain a balanced diet", example: "It's important to maintain a balanced diet and exercise regularly." },
+      { expression: "boost my immune system", example: "Eating well and sleeping enough helps boost my immune system." },
+      { expression: "a sedentary lifestyle", example: "Many office workers lead a sedentary lifestyle, which is not ideal." },
+      { expression: "take regular exercise", example: "I make sure to take regular exercise, even if it's just a short walk." },
+      { expression: "mental well-being", example: "Physical health and mental well-being are closely connected." },
+      { expression: "an essential part of my routine", example: "Exercise has become an essential part of my daily routine." },
+      { expression: "To be perfectly honest,...", example: "To be perfectly honest, I don't always eat as healthily as I should." }
+    ],
+    part1Questions: [
+      "Do you consider yourself a healthy person?",
       "What do you do to stay healthy?",
-      "Is it better to exercise indoors or outdoors?",
-      "How has the modern lifestyle affected people's health?",
-      "What are the most common health problems in your country?",
-      "Do you think people are more health\u2011conscious than in the past?"
+      "Do you exercise regularly? What kind?",
+      "What's your favourite healthy food?",
+      "Do you think you eat too much junk food?",
+      "How much sleep do you usually get?",
+      "Do you think stress is a big problem for people nowadays?",
+      "What do you do to relax?",
+      "Do you think people in your country are becoming more health-conscious?",
+      "Have you ever tried to change your diet?",
+      "Do you prefer exercising alone or with others?",
+      "What's the most important thing for good health?"
+    ],
+    part2CueCard: {
+      title: "Describe something you do to stay healthy.",
+      bulletPoints: [
+        "what you do",
+        "how often you do it",
+        "why you started doing it",
+        "and explain how it benefits you."
+      ]
+    },
+    part3Questions: [
+      "Why do you think so many people struggle to stay healthy?",
+      "Should governments do more to encourage healthy living?",
+      "Is it more important to eat well or to exercise?",
+      "How has modern life made it harder to stay healthy?",
+      "Do you think people will be healthier in the future?"
+    ],
+    questions: [
+      "Do you consider yourself a healthy person?",
+      "What do you do to stay healthy?",
+      "Do you exercise regularly? What kind?",
+      "What's your favourite healthy food?",
+      "Do you think you eat too much junk food?",
+      "How much sleep do you usually get?",
+      "Do you think stress is a big problem for people nowadays?",
+      "What do you do to relax?",
+      "Do you think people in your country are becoming more health-conscious?",
+      "Have you ever tried to change your diet?",
+      "Do you prefer exercising alone or with others?",
+      "What's the most important thing for good health?",
+      "Describe something you do to stay healthy.",
+      "Why do you think so many people struggle to stay healthy?",
+      "Should governments do more to encourage healthy living?",
+      "Is it more important to eat well or to exercise?",
+      "How has modern life made it harder to stay healthy?",
+      "Do you think people will be healthier in the future?"
     ]
   },
   {
@@ -225,12 +557,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "boring routine", replacement: "repetitive daily cycle / monotonous schedule", context: "Talking about days." },
       { original: "buy things", replacement: "purchase household essentials", context: "Talking about shopping." }
     ],
+    usefulExpressions: [
+      { expression: "a cosy atmosphere", example: "My home has a cosy atmosphere that I really appreciate." },
+      { expression: "a place to unwind", example: "I like to have a place to unwind after a long day." },
+      { expression: "day-to-day life", example: "In my day-to-day life, I try to keep things simple." },
+      { expression: "feel at home", example: "It's important to feel at home in the place where you live." },
+      { expression: "a sense of belonging", example: "My hometown gives me a sense of belonging." },
+      { expression: "the hustle and bustle", example: "I enjoy the hustle and bustle of city life, but I also appreciate peace." },
+      { expression: "make the most of my time", example: "I try to make the most of my time at home by relaxing and recharging." },
+      { expression: "What stands out most about...", example: "What stands out most about my apartment is the natural light." }
+    ],
+    part1Questions: [
+      "Where do you live now?",
+      "Can you describe your home?",
+      "What's your favourite room in your house? Why?",
+      "Do you live in a house or an apartment?",
+      "Would you like to live somewhere different in the future?",
+      "What do you usually do at home in your free time?",
+      "Do you enjoy doing housework?",
+      "What's your typical daily routine?",
+      "Do you prefer to wake up early or late?",
+      "What do you do in the evenings after work or study?",
+      "How has your daily routine changed recently?",
+      "Is there anything you would change about your home?"
+    ],
+    part2CueCard: {
+      title: "Describe your ideal home.",
+      bulletPoints: [
+        "where it would be located",
+        "what it would look like",
+        "what features it would have",
+        "and explain why it would be your ideal home."
+      ]
+    },
+    part3Questions: [
+      "Why do some people prefer city living while others prefer the countryside?",
+      "How has the way people live changed in the last 50 years?",
+      "Do you think home ownership is important?",
+      "What makes a neighbourhood a good place to live?",
+      "Will the way we live change significantly in the future?"
+    ],
     questions: [
-      "What is your home town like?",
-      "Do you prefer living in a house or an apartment?",
-      "What is your favourite room in your home and why?",
-      "How has your neighbourhood changed in recent years?",
-      "What do you do in your daily routine?"
+      "Where do you live now?",
+      "Can you describe your home?",
+      "What's your favourite room in your house? Why?",
+      "Do you live in a house or an apartment?",
+      "Would you like to live somewhere different in the future?",
+      "What do you usually do at home in your free time?",
+      "Do you enjoy doing housework?",
+      "What's your typical daily routine?",
+      "Do you prefer to wake up early or late?",
+      "What do you do in the evenings after work or study?",
+      "How has your daily routine changed recently?",
+      "Is there anything you would change about your home?",
+      "Describe your ideal home.",
+      "Why do some people prefer city living while others prefer the countryside?",
+      "How has the way people live changed in the last 50 years?",
+      "Do you think home ownership is important?",
+      "What makes a neighbourhood a good place to live?",
+      "Will the way we live change significantly in the future?"
     ]
   },
   {
@@ -254,12 +639,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "buses and trains", replacement: "public transit systems / public transportation network", context: "Talking about city transit." },
       { original: "traffic jam", replacement: "gridlock / standstill traffic congestion", context: "Talking about cars." }
     ],
-    questions: [
-      "What are the most popular tourist destinations in your country?",
+    usefulExpressions: [
+      { expression: "broaden my horizons", example: "Travelling helps broaden my horizons and see the world differently." },
+      { expression: "get away from it all", example: "I love to get away from it all and explore new places." },
+      { expression: "a once-in-a-lifetime experience", example: "Visiting the Great Wall was a once-in-a-lifetime experience." },
+      { expression: "public transport network", example: "The public transport network in my city is quite efficient." },
+      { expression: "off the beaten track", example: "I prefer to go off the beaten track and discover hidden gems." },
+      { expression: "immerse myself in the culture", example: "I like to immerse myself in the culture when I travel." },
+      { expression: "a well-deserved break", example: "Travel is a well-deserved break from the daily routine." },
+      { expression: "What I enjoy most about...", example: "What I enjoy most about travelling is trying new food." }
+    ],
+    part1Questions: [
+      "Do you enjoy travelling?",
+      "What's the best place you've ever visited?",
+      "Where would you like to travel to in the future?",
       "Do you prefer travelling alone or with others?",
-      "How has transportation changed in your country?",
-      "What is your favourite type of holiday?",
-      "Is it better to travel by car, train, or plane?"
+      "What kind of transport do you use most often?",
+      "Do you enjoy long journeys?",
+      "Do you prefer travelling by car, train, or plane?",
+      "How often do you travel for work or study?",
+      "What do you usually do during a long journey?",
+      "Do you think it's important to travel to other countries?",
+      "What's your favourite way to spend a holiday?",
+      "Do you prefer planning trips in advance or being spontaneous?"
+    ],
+    part2CueCard: {
+      title: "Describe a memorable trip you have taken.",
+      bulletPoints: [
+        "where you went",
+        "who you went with",
+        "what you did there",
+        "and explain why it was so memorable."
+      ]
+    },
+    part3Questions: [
+      "Why do you think people travel more now than in the past?",
+      "What are the negative effects of mass tourism?",
+      "Should people travel more within their own country?",
+      "How has technology changed the way we travel?",
+      "What makes a travel experience truly memorable?"
+    ],
+    questions: [
+      "Do you enjoy travelling?",
+      "What's the best place you've ever visited?",
+      "Where would you like to travel to in the future?",
+      "Do you prefer travelling alone or with others?",
+      "What kind of transport do you use most often?",
+      "Do you enjoy long journeys?",
+      "Do you prefer travelling by car, train, or plane?",
+      "How often do you travel for work or study?",
+      "What do you usually do during a long journey?",
+      "Do you think it's important to travel to other countries?",
+      "What's your favourite way to spend a holiday?",
+      "Do you prefer planning trips in advance or being spontaneous?",
+      "Describe a memorable trip you have taken.",
+      "Why do you think people travel more now than in the past?",
+      "What are the negative effects of mass tourism?",
+      "Should people travel more within their own country?",
+      "How has technology changed the way we travel?",
+      "What makes a travel experience truly memorable?"
     ]
   },
   {
@@ -283,12 +721,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "old history", replacement: "rich historical heritage / ancient historical lineage", context: "Talking about culture." },
       { original: "good book", replacement: "gripping page-turner / highly acclaimed literary masterpiece", context: "Talking about reading." }
     ],
+    usefulExpressions: [
+      { expression: "a wide range of genres", example: "I listen to a wide range of genres, from classical to pop." },
+      { expression: "escape from reality", example: "Movies are a great way to escape from reality for a while." },
+      { expression: "culturally enriching", example: "Visiting museums and galleries is a culturally enriching experience." },
+      { expression: "a guilty pleasure", example: "Watching reality TV is a bit of a guilty pleasure for me." },
+      { expression: "appreciate the arts", example: "I've always appreciated the arts, especially music and painting." },
+      { expression: "something for everyone", example: "There's something for everyone in a good film festival." },
+      { expression: "I'm really into...", example: "I'm really into photography, so I spend a lot of time taking photos." },
+      { expression: "a particularly memorable performance", example: "I saw a particularly memorable performance of a play last year." }
+    ],
+    part1Questions: [
+      "What kind of music do you like?",
+      "Do you play any musical instruments?",
+      "How often do you watch movies?",
+      "What's your favourite film genre?",
+      "Do you prefer watching movies at home or in the cinema?",
+      "What TV shows do you enjoy watching?",
+      "Do you think it's important to understand your country's culture?",
+      "Have you ever been to a live concert or performance?",
+      "Do you like traditional music from your country?",
+      "What do you do to relax and entertain yourself?",
+      "Do you think people watch too much TV nowadays?",
+      "Is there a cultural event you would like to experience?"
+    ],
+    part2CueCard: {
+      title: "Describe a film or TV show that you really enjoyed.",
+      bulletPoints: [
+        "what it was",
+        "what it was about",
+        "who you watched it with",
+        "and explain why you enjoyed it so much."
+      ]
+    },
+    part3Questions: [
+      "Why do some films become more popular than others?",
+      "Do you think traditional culture is being lost in the modern world?",
+      "Should governments fund the arts?",
+      "How has streaming changed the entertainment industry?",
+      "Is it better to watch films in the original language or dubbed?"
+    ],
     questions: [
-      "What types of music are popular in your country?",
-      "Do you prefer watching movies at home or at the cinema?",
-      "How has the entertainment industry changed in recent years?",
-      "What traditional cultural events are celebrated in your country?",
-      "What role does art play in your society?"
+      "What kind of music do you like?",
+      "Do you play any musical instruments?",
+      "How often do you watch movies?",
+      "What's your favourite film genre?",
+      "Do you prefer watching movies at home or in the cinema?",
+      "What TV shows do you enjoy watching?",
+      "Do you think it's important to understand your country's culture?",
+      "Have you ever been to a live concert or performance?",
+      "Do you like traditional music from your country?",
+      "What do you do to relax and entertain yourself?",
+      "Do you think people watch too much TV nowadays?",
+      "Is there a cultural event you would like to experience?",
+      "Describe a film or TV show that you really enjoyed.",
+      "Why do some films become more popular than others?",
+      "Do you think traditional culture is being lost in the modern world?",
+      "Should governments fund the arts?",
+      "How has streaming changed the entertainment industry?",
+      "Is it better to watch films in the original language or dubbed?"
     ]
   },
   {
@@ -312,12 +803,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "cheap restaurant", replacement: "reasonably priced / highly affordable dining spot", context: "Talking about eateries." },
       { original: "eat a lot", replacement: "consume a substantial portion / overindulge in", context: "Talking about eating habits." }
     ],
+    usefulExpressions: [
+      { expression: "a home-cooked meal", example: "There's nothing better than a home-cooked meal shared with family." },
+      { expression: "explore different cuisines", example: "I love to explore different cuisines when I travel." },
+      { expression: "a real treat", example: "Eating out at a nice restaurant is a real treat for me." },
+      { expression: "comfort food", example: "Pasta is my ultimate comfort food." },
+      { expression: "fresh, locally sourced ingredients", example: "I prefer restaurants that use fresh, locally sourced ingredients." },
+      { expression: "develop a taste for...", example: "I've developed a taste for spicy food over the years." },
+      { expression: "food culture", example: "Food culture is an important part of any country's identity." },
+      { expression: "It depends on the situation.", example: "It depends on the situation – sometimes I cook, sometimes I eat out." }
+    ],
+    part1Questions: [
+      "What's your favourite food?",
+      "Do you enjoy cooking?",
+      "What's a typical meal in your country?",
+      "Do you prefer eating at home or eating out?",
+      "How often do you eat fast food?",
+      "Do you like trying new foods?",
+      "What's your favourite cuisine?",
+      "Do you think people in your country eat healthily?",
+      "Are there any foods you don't like?",
+      "What's the most unusual thing you've ever eaten?",
+      "Do you enjoy having meals with family and friends?",
+      "What would you cook for a special occasion?"
+    ],
+    part2CueCard: {
+      title: "Describe a special meal that you remember well.",
+      bulletPoints: [
+        "what the meal was",
+        "where and when you had it",
+        "who you were with",
+        "and explain why it was so special."
+      ]
+    },
+    part3Questions: [
+      "Why has fast food become so popular around the world?",
+      "Is it important for children to learn how to cook?",
+      "How has the way people eat changed in recent years?",
+      "Should schools teach children about healthy eating?",
+      "What role does food play in bringing people together?"
+    ],
     questions: [
-      "What is the traditional food of your country?",
-      "Do you prefer cooking at home or eating out?",
-      "How has the way we eat changed in recent years?",
-      "What is your favourite type of cuisine?",
-      "Is fast food popular in your country?"
+      "What's your favourite food?",
+      "Do you enjoy cooking?",
+      "What's a typical meal in your country?",
+      "Do you prefer eating at home or eating out?",
+      "How often do you eat fast food?",
+      "Do you like trying new foods?",
+      "What's your favourite cuisine?",
+      "Do you think people in your country eat healthily?",
+      "Are there any foods you don't like?",
+      "What's the most unusual thing you've ever eaten?",
+      "Do you enjoy having meals with family and friends?",
+      "What would you cook for a special occasion?",
+      "Describe a special meal that you remember well.",
+      "Why has fast food become so popular around the world?",
+      "Is it important for children to learn how to cook?",
+      "How has the way people eat changed in recent years?",
+      "Should schools teach children about healthy eating?",
+      "What role does food play in bringing people together?"
     ]
   },
   {
@@ -341,12 +885,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "like doing", replacement: "derive great pleasure from / am keen on", context: "Describing hobbies." },
       { original: "fun", replacement: "highly entertaining / immensely enjoyable", context: "Describing activities." }
     ],
-    questions: [
-      "What do you enjoy doing in your free time?",
-      "Why is it important to have hobbies?",
-      "What hobbies are popular in your country?",
+    usefulExpressions: [
+      { expression: "a great way to unwind", example: "Reading is a great way to unwind after a long day." },
+      { expression: "pursue a hobby", example: "I try to pursue a hobby that takes my mind off work." },
+      { expression: "a creative outlet", example: "Drawing provides a creative outlet for me." },
+      { expression: "make the most of my spare time", example: "I try to make the most of my spare time by doing things I enjoy." },
+      { expression: "pick up a new skill", example: "I've been thinking about picking up a new skill like photography." },
+      { expression: "something to look forward to", example: "Having a hobby gives me something to look forward to." },
+      { expression: "recharge my batteries", example: "I need some quiet time to recharge my batteries." },
+      { expression: "I'm not much of a...", example: "I'm not much of a sports person, but I enjoy walking." }
+    ],
+    part1Questions: [
+      "What do you like to do in your free time?",
+      "Do you have any hobbies?",
+      "How much free time do you have each week?",
+      "What's a hobby you would like to try?",
       "Do you prefer indoor or outdoor activities?",
-      "How has the way people spend their free time changed?"
+      "Did you have any hobbies as a child?",
+      "Do you think it's important to have hobbies?",
+      "What do you do to relax after a busy day?",
+      "Do you prefer spending your free time alone or with others?",
+      "Have any of your hobbies changed over the years?",
+      "Do you think people have less free time nowadays?",
+      "What's the best way to spend a weekend?"
+    ],
+    part2CueCard: {
+      title: "Describe a hobby you enjoy.",
+      bulletPoints: [
+        "what the hobby is",
+        "when you started it",
+        "what you do for it",
+        "and explain why you enjoy it."
+      ]
+    },
+    part3Questions: [
+      "Why do you think hobbies are important for people's well-being?",
+      "Do people have different hobbies now than in the past?",
+      "Should hobbies be productive or just for fun?",
+      "How can people find the time for hobbies in a busy life?",
+      "Do you think children should be encouraged to have hobbies?"
+    ],
+    questions: [
+      "What do you like to do in your free time?",
+      "Do you have any hobbies?",
+      "How much free time do you have each week?",
+      "What's a hobby you would like to try?",
+      "Do you prefer indoor or outdoor activities?",
+      "Did you have any hobbies as a child?",
+      "Do you think it's important to have hobbies?",
+      "What do you do to relax after a busy day?",
+      "Do you prefer spending your free time alone or with others?",
+      "Have any of your hobbies changed over the years?",
+      "Do you think people have less free time nowadays?",
+      "What's the best way to spend a weekend?",
+      "Describe a hobby you enjoy.",
+      "Why do you think hobbies are important for people's well-being?",
+      "Do people have different hobbies now than in the past?",
+      "Should hobbies be productive or just for fun?",
+      "How can people find the time for hobbies in a busy life?",
+      "Do you think children should be encouraged to have hobbies?"
     ]
   },
   {
@@ -370,12 +967,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "safe city", replacement: "a secure urban environment with minimal crime rates", context: "Describing cities." },
       { original: "help people", replacement: "lend a helping hand / contribute to community welfare", context: "Talking about volunteering." }
     ],
+    usefulExpressions: [
+      { expression: "a safe and secure environment", example: "Everyone deserves to live in a safe and secure environment." },
+      { expression: "tackle the root causes", example: "We need to tackle the root causes of crime, not just punish offenders." },
+      { expression: "give back to the community", example: "Volunteering is a great way to give back to the community." },
+      { expression: "a sense of social responsibility", example: "I believe we all have a sense of social responsibility." },
+      { expression: "raise awareness", example: "Campaigns like this help raise awareness about important social issues." },
+      { expression: "address the issue", example: "The government needs to address the issue of inequality." },
+      { expression: "make a positive contribution", example: "Volunteering allows you to make a positive contribution to society." },
+      { expression: "It's a real concern", example: "Rising crime rates are a real concern for many people." }
+    ],
+    part1Questions: [
+      "Do you feel safe in your neighbourhood?",
+      "What do you think causes crime?",
+      "Do you think the crime rate is increasing in your country?",
+      "Should young people be taught about the law at school?",
+      "Have you ever volunteered for anything?",
+      "Do you think it's important to volunteer in the community?",
+      "What kind of volunteer work would you like to do?",
+      "Do you think the justice system is fair in your country?",
+      "Should people be punished more severely for serious crimes?",
+      "How do you think crime can be reduced?",
+      "Do you think community service is a good punishment?",
+      "What's your opinion on the death penalty?"
+    ],
+    part2CueCard: {
+      title: "Describe a time when you or someone you know helped another person.",
+      bulletPoints: [
+        "who you helped",
+        "what the situation was",
+        "what you did",
+        "and explain how you felt about it."
+      ]
+    },
+    part3Questions: [
+      "Why do some people commit crimes?",
+      "Should the justice system focus more on punishment or rehabilitation?",
+      "How can communities reduce crime?",
+      "Do you think poverty is linked to crime?",
+      "What's the most effective way to encourage people to volunteer?"
+    ],
     questions: [
-      "What are the biggest social problems facing your country today?",
-      "What can individuals do to help improve society?",
-      "Do you think volunteering is important?",
-      "How has society changed in the last 50 years?",
-      "What makes a good citizen?"
+      "Do you feel safe in your neighbourhood?",
+      "What do you think causes crime?",
+      "Do you think the crime rate is increasing in your country?",
+      "Should young people be taught about the law at school?",
+      "Have you ever volunteered for anything?",
+      "Do you think it's important to volunteer in the community?",
+      "What kind of volunteer work would you like to do?",
+      "Do you think the justice system is fair in your country?",
+      "Should people be punished more severely for serious crimes?",
+      "How do you think crime can be reduced?",
+      "Do you think community service is a good punishment?",
+      "What's your opinion on the death penalty?",
+      "Describe a time when you or someone you know helped another person.",
+      "Why do some people commit crimes?",
+      "Should the justice system focus more on punishment or rehabilitation?",
+      "How can communities reduce crime?",
+      "Do you think poverty is linked to crime?",
+      "What's the most effective way to encourage people to volunteer?"
     ]
   },
   {
@@ -399,12 +1049,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "good ads", replacement: "highly persuasive advertising campaigns", context: "Talking about marketing." },
       { original: "buy a lot", replacement: "indulge in excessive consumerism", context: "Talking about spending habits." }
     ],
+    usefulExpressions: [
+      { expression: "a retail therapy", example: "Sometimes I go shopping just for a bit of retail therapy." },
+      { expression: "value for money", example: "I always look for value for money when I buy something." },
+      { expression: "a wise investment", example: "Buying quality clothes can be a wise investment in the long run." },
+      { expression: "brand loyalty", example: "I don't really have brand loyalty – I just buy what I like." },
+      { expression: "keep up with the latest trends", example: "I try to keep up with the latest trends, but I'm not obsessed." },
+      { expression: "a splurge", example: "Every now and then, I allow myself a splurge on something nice." },
+      { expression: "online shopping", example: "Online shopping is so convenient, but I miss the experience of browsing in stores." },
+      { expression: "It depends on the situation.", example: "It depends on the situation – for everyday items, I prefer online shopping." }
+    ],
+    part1Questions: [
+      "Do you enjoy shopping?",
+      "How often do you go shopping?",
+      "Do you prefer shopping online or in stores?",
+      "What kind of things do you like to buy?",
+      "Are you interested in fashion?",
+      "What's your favourite clothing brand?",
+      "Do you think it's important to follow fashion trends?",
+      "Do you prefer to buy expensive, high-quality items or cheaper ones?",
+      "How do you decide what to buy?",
+      "Do you think advertising influences what you buy?",
+      "Have you ever bought something you regret?",
+      "What's the best purchase you've ever made?"
+    ],
+    part2CueCard: {
+      title: "Describe something you bought that you were very happy with.",
+      bulletPoints: [
+        "what you bought",
+        "where you bought it",
+        "why you bought it",
+        "and explain why you were so happy with it."
+      ]
+    },
+    part3Questions: [
+      "Why do some people spend a lot of money on designer brands?",
+      "How has online shopping changed consumer behaviour?",
+      "Should people buy more sustainable products?",
+      "Do you think advertising is manipulative?",
+      "What makes a product worth spending extra money on?"
+    ],
     questions: [
       "Do you enjoy shopping?",
-      "How has online shopping changed the way we buy things?",
-      "What do you think about fast fashion?",
-      "Are you a careful spender or an impulse buyer?",
-      "What brands are popular in your country?"
+      "How often do you go shopping?",
+      "Do you prefer shopping online or in stores?",
+      "What kind of things do you like to buy?",
+      "Are you interested in fashion?",
+      "What's your favourite clothing brand?",
+      "Do you think it's important to follow fashion trends?",
+      "Do you prefer to buy expensive, high-quality items or cheaper ones?",
+      "How do you decide what to buy?",
+      "Do you think advertising influences what you buy?",
+      "Have you ever bought something you regret?",
+      "What's the best purchase you've ever made?",
+      "Describe something you bought that you were very happy with.",
+      "Why do some people spend a lot of money on designer brands?",
+      "How has online shopping changed consumer behaviour?",
+      "Should people buy more sustainable products?",
+      "Do you think advertising is manipulative?",
+      "What makes a product worth spending extra money on?"
     ]
   },
   {
@@ -428,12 +1131,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "unhappy", replacement: "deeply disappointed / utterly devastated", context: "Describing failure." },
       { original: "good leader", replacement: "an inspirational figure who leads by example", context: "Talking about leadership." }
     ],
+    usefulExpressions: [
+      { expression: "set realistic goals", example: "It's important to set realistic goals and work towards them step by step." },
+      { expression: "a sense of achievement", example: "Completing a difficult project gives me a real sense of achievement." },
+      { expression: "learn from my mistakes", example: "I try to learn from my mistakes rather than dwell on them." },
+      { expression: "push myself out of my comfort zone", example: "I believe in pushing myself out of my comfort zone to grow." },
+      { expression: "a valuable learning experience", example: "Even though I failed, it was a valuable learning experience." },
+      { expression: "stay motivated", example: "I find it helps to stay motivated by remembering my long-term goals." },
+      { expression: "a real turning point", example: "That failure was a real turning point in my life." },
+      { expression: "From my perspective,...", example: "From my perspective, success is more about personal growth than money." }
+    ],
+    part1Questions: [
+      "What are your goals for the future?",
+      "Do you think it's important to have goals?",
+      "Have you achieved any goals you set for yourself?",
+      "What does success mean to you?",
+      "Do you think you are a successful person?",
+      "How do you define failure?",
+      "Have you ever failed at something important?",
+      "What did you learn from that experience?",
+      "Do you think it's better to take risks or play it safe?",
+      "What motivates you to work hard?",
+      "Do you think success is about luck or hard work?",
+      "What advice would you give to someone who wants to be successful?"
+    ],
+    part2CueCard: {
+      title: "Describe a goal you have set for yourself.",
+      bulletPoints: [
+        "what the goal is",
+        "why you set it",
+        "what you are doing to achieve it",
+        "and explain how you will feel when you achieve it."
+      ]
+    },
+    part3Questions: [
+      "Why do some people give up on their goals easily?",
+      "Is it better to have big ambitious goals or small achievable ones?",
+      "How can people stay motivated when they face setbacks?",
+      "Do you think society puts too much pressure on people to be successful?",
+      "What role does failure play in success?"
+    ],
     questions: [
       "What are your goals for the future?",
-      "How do you define success?",
-      "How do you deal with failure?",
-      "What skills do you want to improve?",
-      "Why is lifelong learning important?"
+      "Do you think it's important to have goals?",
+      "Have you achieved any goals you set for yourself?",
+      "What does success mean to you?",
+      "Do you think you are a successful person?",
+      "How do you define failure?",
+      "Have you ever failed at something important?",
+      "What did you learn from that experience?",
+      "Do you think it's better to take risks or play it safe?",
+      "What motivates you to work hard?",
+      "Do you think success is about luck or hard work?",
+      "What advice would you give to someone who wants to be successful?",
+      "Describe a goal you have set for yourself.",
+      "Why do some people give up on their goals easily?",
+      "Is it better to have big ambitious goals or small achievable ones?",
+      "How can people stay motivated when they face setbacks?",
+      "Do you think society puts too much pressure on people to be successful?",
+      "What role does failure play in success?"
     ]
   },
   {
@@ -457,12 +1213,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "very useful", replacement: "of paramount importance / highly beneficial", context: "Talking about medical discoveries." },
       { original: "space travel", replacement: "extraterrestrial exploration / space expeditions", context: "Talking about space." }
     ],
+    usefulExpressions: [
+      { expression: "groundbreaking research", example: "Groundbreaking research in medicine has saved countless lives." },
+      { expression: "push the boundaries of knowledge", example: "Scientists are constantly pushing the boundaries of knowledge." },
+      { expression: "a major breakthrough", example: "The discovery of vaccines was a major breakthrough in medicine." },
+      { expression: "ethical implications", example: "We need to consider the ethical implications of new technologies." },
+      { expression: "the pace of innovation", example: "The pace of innovation is faster than ever before." },
+      { expression: "improve the quality of life", example: "Scientific advances have greatly improved the quality of life." },
+      { expression: "I'd argue that...", example: "I'd argue that investment in science is essential for future progress." },
+      { expression: "a fascinating field", example: "Space exploration is a fascinating field that captures the imagination." }
+    ],
+    part1Questions: [
+      "Are you interested in science?",
+      "What's the most interesting scientific discovery you know about?",
+      "Do you think space exploration is important?",
+      "Should governments spend more money on scientific research?",
+      "Do you follow science news?",
+      "What's your opinion on medical advances like vaccines?",
+      "Do you think science has made life better or worse?",
+      "Would you like to travel to space one day?",
+      "What scientific field interests you the most?",
+      "Do you think scientists get enough recognition?",
+      "How has science changed the way we live?",
+      "Are you interested in new inventions and innovations?"
+    ],
+    part2CueCard: {
+      title: "Describe a scientific development that you think is important.",
+      bulletPoints: [
+        "what it is",
+        "what it does",
+        "why it was developed",
+        "and explain why you think it's important."
+      ]
+    },
+    part3Questions: [
+      "Should scientists be free to research anything they want?",
+      "How has science changed the way we live in the last 50 years?",
+      "Do you think governments should fund scientific research?",
+      "What are the biggest scientific challenges facing the world?",
+      "Will science and technology solve all of humanity's problems?"
+    ],
     questions: [
-      "What scientific discoveries have had the biggest impact?",
-      "Should governments spend more on space exploration?",
-      "How has medicine advanced in recent decades?",
-      "What role does science play in everyday life?",
-      "Are there any scientific fields you find particularly interesting?"
+      "Are you interested in science?",
+      "What's the most interesting scientific discovery you know about?",
+      "Do you think space exploration is important?",
+      "Should governments spend more money on scientific research?",
+      "Do you follow science news?",
+      "What's your opinion on medical advances like vaccines?",
+      "Do you think science has made life better or worse?",
+      "Would you like to travel to space one day?",
+      "What scientific field interests you the most?",
+      "Do you think scientists get enough recognition?",
+      "How has science changed the way we live?",
+      "Are you interested in new inventions and innovations?",
+      "Describe a scientific development that you think is important.",
+      "Should scientists be free to research anything they want?",
+      "How has science changed the way we live in the last 50 years?",
+      "Do you think governments should fund scientific research?",
+      "What are the biggest scientific challenges facing the world?",
+      "Will science and technology solve all of humanity's problems?"
     ]
   },
   {
@@ -486,12 +1295,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "killing animals", replacement: "illegal hunting / slaughter of species", context: "Talking about protection." },
       { original: "pets", replacement: "companion animals / domesticated pets", context: "Describing family pets." }
     ],
+    usefulExpressions: [
+      { expression: "companionship", example: "Pets provide companionship and unconditional love." },
+      { expression: "a sense of responsibility", example: "Looking after a pet teaches children a sense of responsibility." },
+      { expression: "animal welfare", example: "I think animal welfare is an important issue." },
+      { expression: "endangered species", example: "We need to do more to protect endangered species." },
+      { expression: "in their natural habitat", example: "Animals are always best seen in their natural habitat." },
+      { expression: "a lifelong love of animals", example: "Growing up with pets gave me a lifelong love of animals." },
+      { expression: "raise awareness about...", example: "Wildlife documentaries help raise awareness about conservation." },
+      { expression: "I'm inclined to believe that...", example: "I'm inclined to believe that zoos can play a role in conservation." }
+    ],
+    part1Questions: [
+      "Do you like animals?",
+      "Do you have any pets?",
+      "What's your favourite animal?",
+      "Do you think people should have pets?",
+      "What are the benefits of having a pet?",
+      "Do you think zoos are a good thing?",
+      "Should animals be kept in captivity?",
+      "Have you ever seen any wild animals?",
+      "Do you think it's important to protect endangered species?",
+      "What's your opinion on animal testing?",
+      "Would you like to work with animals?",
+      "What's the most interesting animal you've ever seen?"
+    ],
+    part2CueCard: {
+      title: "Describe a pet you have or would like to have.",
+      bulletPoints: [
+        "what kind of animal it is/would be",
+        "when you got it/would get it",
+        "what it looks like",
+        "and explain why you like it."
+      ]
+    },
+    part3Questions: [
+      "Why do people keep pets?",
+      "Should animals be used for scientific research?",
+      "Is it better to see animals in zoos or in the wild?",
+      "What can we do to protect endangered animals?",
+      "Do you think keeping exotic pets should be banned?"
+    ],
     questions: [
-      "Do you like animals? Why or why not?",
-      "Should animals be kept in zoos?",
-      "How can we protect endangered species?",
-      "What is your favourite animal and why?",
-      "Are pets popular in your country?"
+      "Do you like animals?",
+      "Do you have any pets?",
+      "What's your favourite animal?",
+      "Do you think people should have pets?",
+      "What are the benefits of having a pet?",
+      "Do you think zoos are a good thing?",
+      "Should animals be kept in captivity?",
+      "Have you ever seen any wild animals?",
+      "Do you think it's important to protect endangered species?",
+      "What's your opinion on animal testing?",
+      "Would you like to work with animals?",
+      "What's the most interesting animal you've ever seen?",
+      "Describe a pet you have or would like to have.",
+      "Why do people keep pets?",
+      "Should animals be used for scientific research?",
+      "Is it better to see animals in zoos or in the wild?",
+      "What can we do to protect endangered animals?",
+      "Do you think keeping exotic pets should be banned?"
     ]
   },
   {
@@ -515,12 +1377,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "rich people", replacement: "affluent individuals / wealthy segments of society", context: "Talking about income." },
       { original: "spend money", replacement: "expend capital / make purchases", context: "Talking about buying habits." }
     ],
+    usefulExpressions: [
+      { expression: "financial literacy", example: "Financial literacy is an essential skill that should be taught in schools." },
+      { expression: "make ends meet", example: "Some people struggle to make ends meet, especially in big cities." },
+      { expression: "save for a rainy day", example: "I try to save for a rainy day, just in case something unexpected happens." },
+      { expression: "a wise investment", example: "Buying a property can be a wise investment for the future." },
+      { expression: "manage my finances", example: "I use an app to help me manage my finances more effectively." },
+      { expression: "financial security", example: "Having some savings gives me a sense of financial security." },
+      { expression: "live beyond your means", example: "It's easy to live beyond your means, especially with credit cards." },
+      { expression: "To be perfectly honest,...", example: "To be perfectly honest, I'm not very good at budgeting." }
+    ],
+    part1Questions: [
+      "Do you think money is important?",
+      "Are you good at saving money?",
+      "What do you usually spend your money on?",
+      "Do you have a budget?",
+      "Is it important for young people to learn about money?",
+      "Do you prefer to save or spend?",
+      "Have you ever invested money?",
+      "Do you think people spend too much money on things they don't need?",
+      "What's the best way to save money?",
+      "Do you think money makes people happy?",
+      "Would you like to be rich?",
+      "Do you think it's important to be financially independent?"
+    ],
+    part2CueCard: {
+      title: "Describe something you would like to save money to buy.",
+      bulletPoints: [
+        "what you would like to buy",
+        "how much it would cost",
+        "how you plan to save for it",
+        "and explain why you want to buy it."
+      ]
+    },
+    part3Questions: [
+      "Why do some people find it hard to save money?",
+      "Should schools teach children about money management?",
+      "Do you think people are more materialistic than in the past?",
+      "How does advertising encourage people to spend money?",
+      "Is it better to spend money on experiences or material things?"
+    ],
     questions: [
-      "Is it important to save money?",
-      "What are the best ways to manage personal finances?",
-      "How do you decide what to spend your money on?",
-      "Should financial education be taught in schools?",
-      "How has the cost of living changed in your country?"
+      "Do you think money is important?",
+      "Are you good at saving money?",
+      "What do you usually spend your money on?",
+      "Do you have a budget?",
+      "Is it important for young people to learn about money?",
+      "Do you prefer to save or spend?",
+      "Have you ever invested money?",
+      "Do you think people spend too much money on things they don't need?",
+      "What's the best way to save money?",
+      "Do you think money makes people happy?",
+      "Would you like to be rich?",
+      "Do you think it's important to be financially independent?",
+      "Describe something you would like to save money to buy.",
+      "Why do some people find it hard to save money?",
+      "Should schools teach children about money management?",
+      "Do you think people are more materialistic than in the past?",
+      "How does advertising encourage people to spend money?",
+      "Is it better to spend money on experiences or material things?"
     ]
   },
   {
@@ -544,12 +1459,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "moving to countries", replacement: "migrating to foreign nations / transnational migration", context: "Talking about geography." },
       { original: "stop pollution", replacement: "curb carbon emissions / implement stringent climate policies", context: "Talking about politics." }
     ],
+    usefulExpressions: [
+      { expression: "a global challenge", example: "Climate change is a global challenge that requires international cooperation." },
+      { expression: "bridge the gap between...", example: "We need to bridge the gap between rich and poor countries." },
+      { expression: "raise awareness", example: "Campaigns help raise awareness about important global issues." },
+      { expression: "interconnected world", example: "We live in an interconnected world where events in one place affect others." },
+      { expression: "tackle the root causes", example: "We need to tackle the root causes of poverty, not just the symptoms." },
+      { expression: "a shared responsibility", example: "Protecting the environment is a shared responsibility." },
+      { expression: "It strikes me that...", example: "It strikes me that globalisation has brought both opportunities and challenges." },
+      { expression: "a pressing concern", example: "Migration is a pressing concern for many countries." }
+    ],
+    part1Questions: [
+      "Do you follow international news?",
+      "What global issue concerns you the most?",
+      "Do you think globalisation has been positive or negative?",
+      "How has globalisation affected your country?",
+      "Do you think poverty is a serious problem in the world?",
+      "What can individuals do to help reduce poverty?",
+      "Do you think migration is a positive thing?",
+      "Should countries accept more refugees?",
+      "What's your opinion on international aid?",
+      "Do you think the world is becoming more connected?",
+      "What's the biggest challenge facing the world today?",
+      "Do you think young people are more aware of global issues?"
+    ],
+    part2CueCard: {
+      title: "Describe a global issue that you think is important.",
+      bulletPoints: [
+        "what the issue is",
+        "what causes it",
+        "what effects it has",
+        "and explain why you think it's so important."
+      ]
+    },
+    part3Questions: [
+      "Why do some countries remain poor while others become wealthy?",
+      "Is globalisation more beneficial for rich or poor countries?",
+      "Should rich countries do more to help poor countries?",
+      "What are the positive and negative effects of migration?",
+      "How can individuals make a difference to global issues?"
+    ],
     questions: [
-      "What is the most serious global problem today?",
-      "How can countries work together to solve problems?",
-      "What is your opinion on globalisation?",
-      "Should wealthy countries help poorer ones?",
-      "How has migration affected your country?"
+      "Do you follow international news?",
+      "What global issue concerns you the most?",
+      "Do you think globalisation has been positive or negative?",
+      "How has globalisation affected your country?",
+      "Do you think poverty is a serious problem in the world?",
+      "What can individuals do to help reduce poverty?",
+      "Do you think migration is a positive thing?",
+      "Should countries accept more refugees?",
+      "What's your opinion on international aid?",
+      "Do you think the world is becoming more connected?",
+      "What's the biggest challenge facing the world today?",
+      "Do you think young people are more aware of global issues?",
+      "Describe a global issue that you think is important.",
+      "Why do some countries remain poor while others become wealthy?",
+      "Is globalisation more beneficial for rich or poor countries?",
+      "Should rich countries do more to help poor countries?",
+      "What are the positive and negative effects of migration?",
+      "How can individuals make a difference to global issues?"
     ]
   },
   {
@@ -573,12 +1541,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "happy people", replacement: "jubilant crowds / ecstatic attendees", context: "Describing celebrations." },
       { original: "have fun", replacement: "partake in the festivities / enjoy ourselves thoroughly", context: "Talking about actions." }
     ],
+    usefulExpressions: [
+      { expression: "bring people together", example: "Celebrations bring people together and strengthen relationships." },
+      { expression: "a special occasion", example: "Birthdays are always a special occasion in our family." },
+      { expression: "create lasting memories", example: "Celebrations help create lasting memories with loved ones." },
+      { expression: "a time to reflect", example: "National holidays are a time to reflect on our history and culture." },
+      { expression: "a big deal", example: "In my country, weddings are a really big deal with lots of traditions." },
+      { expression: "cherish the moment", example: "I try to cherish the moment and enjoy spending time with family." },
+      { expression: "a particular highlight", example: "The food is always a particular highlight of any celebration." },
+      { expression: "What stands out most about...", example: "What stands out most about my birthday celebrations is spending time with family." }
+    ],
+    part1Questions: [
+      "What's your favourite celebration?",
+      "How do you usually celebrate your birthday?",
+      "Do you prefer big celebrations or small, quiet ones?",
+      "What's the most important celebration in your country?",
+      "How do people celebrate national holidays in your country?",
+      "Have you ever been to a wedding?",
+      "What happens at a typical wedding in your country?",
+      "Do you think celebrations are important?",
+      "What's the best celebration you've ever been to?",
+      "Do you prefer giving or receiving gifts?",
+      "How do you celebrate New Year?",
+      "Do you think people spend too much money on celebrations?"
+    ],
+    part2CueCard: {
+      title: "Describe a celebration you remember well.",
+      bulletPoints: [
+        "what the celebration was for",
+        "when and where it happened",
+        "who was there",
+        "and explain why you remember it so well."
+      ]
+    },
+    part3Questions: [
+      "Why do people celebrate special occasions?",
+      "Have celebrations changed in recent years?",
+      "Do you think people celebrate too much?",
+      "What's the most important celebration in your culture?",
+      "Should national celebrations be more inclusive of different cultures?"
+    ],
     questions: [
-      "What is the most important celebration in your country?",
-      "How do you celebrate your birthday?",
-      "What traditional ceremonies are still practised in your country?",
-      "Do you prefer big celebrations or quiet gatherings?",
-      "How has the way we celebrate changed in recent years?"
+      "What's your favourite celebration?",
+      "How do you usually celebrate your birthday?",
+      "Do you prefer big celebrations or small, quiet ones?",
+      "What's the most important celebration in your country?",
+      "How do people celebrate national holidays in your country?",
+      "Have you ever been to a wedding?",
+      "What happens at a typical wedding in your country?",
+      "Do you think celebrations are important?",
+      "What's the best celebration you've ever been to?",
+      "Do you prefer giving or receiving gifts?",
+      "How do you celebrate New Year?",
+      "Do you think people spend too much money on celebrations?",
+      "Describe a celebration you remember well.",
+      "Why do people celebrate special occasions?",
+      "Have celebrations changed in recent years?",
+      "Do you think people celebrate too much?",
+      "What's the most important celebration in your culture?",
+      "Should national celebrations be more inclusive of different cultures?"
     ]
   },
   {
@@ -602,12 +1623,65 @@ export const ieltsTopics: IELTSTopic[] = [
       { original: "good speech", replacement: "an eloquent and highly persuasive presentation", context: "Describing talks." },
       { original: "speak English", replacement: "express oneself articulately in the English language", context: "Talking about language learning." }
     ],
+    usefulExpressions: [
+      { expression: "stay in touch", example: "I try to stay in touch with my friends even if we live far apart." },
+      { expression: "effective communication", example: "Effective communication is essential in both personal and professional life." },
+      { expression: "non-verbal cues", example: "Face-to-face communication allows you to read non-verbal cues like body language." },
+      { expression: "a quick message", example: "I usually just send a quick message rather than calling." },
+      { expression: "maintain relationships", example: "Good communication helps maintain relationships over time." },
+      { expression: "express myself clearly", example: "I find it easier to express myself clearly in writing." },
+      { expression: "the rise of social media", example: "The rise of social media has changed the way we interact with each other." },
+      { expression: "I'd argue that...", example: "I'd argue that face-to-face communication is still the most meaningful." }
+    ],
+    part1Questions: [
+      "How do you usually communicate with people?",
+      "Do you prefer talking on the phone or messaging?",
+      "How often do you make phone calls?",
+      "Do you think face-to-face communication is important?",
+      "Has technology changed the way you communicate?",
+      "Do you think people communicate differently now than in the past?",
+      "What's your favourite way to stay in touch with friends?",
+      "Do you find it easy to start conversations with strangers?",
+      "Are you good at expressing yourself?",
+      "Do you think people rely too much on messaging?",
+      "What's the most important skill in communication?",
+      "Do you prefer communicating in person or online?"
+    ],
+    part2CueCard: {
+      title: "Describe a time when you had to communicate something important.",
+      bulletPoints: [
+        "what you had to communicate",
+        "who you communicated with",
+        "how you communicated it",
+        "and explain why it was important."
+      ]
+    },
+    part3Questions: [
+      "Why is face-to-face communication still important in the digital age?",
+      "Has technology made communication better or worse?",
+      "Do you think people are losing the ability to have deep conversations?",
+      "How will communication change in the future?",
+      "What's the most effective way to communicate with someone who disagrees with you?"
+    ],
     questions: [
-      "How has communication changed in your lifetime?",
-      "What is your preferred method of communication?",
-      "What are the advantages of face\u2011to\u2011face communication?",
-      "Do you think people communicate differently online than offline?",
-      "How can we communicate more effectively?"
+      "How do you usually communicate with people?",
+      "Do you prefer talking on the phone or messaging?",
+      "How often do you make phone calls?",
+      "Do you think face-to-face communication is important?",
+      "Has technology changed the way you communicate?",
+      "Do you think people communicate differently now than in the past?",
+      "What's your favourite way to stay in touch with friends?",
+      "Do you find it easy to start conversations with strangers?",
+      "Are you good at expressing yourself?",
+      "Do you think people rely too much on messaging?",
+      "What's the most important skill in communication?",
+      "Do you prefer communicating in person or online?",
+      "Describe a time when you had to communicate something important.",
+      "Why is face-to-face communication still important in the digital age?",
+      "Has technology made communication better or worse?",
+      "Do you think people are losing the ability to have deep conversations?",
+      "How will communication change in the future?",
+      "What's the most effective way to communicate with someone who disagrees with you?"
     ]
   }
 ];

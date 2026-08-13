@@ -14,98 +14,111 @@ interface TopicCardProps {
 }
 
 export default function TopicCard({ topic, onSelect, learnedCount, isCompleted, isHighlighted }: TopicCardProps) {
-  // Map color names to safe Tailwind classes
-  const colorMap: Record<string, { bg: string; text: string; border: string; glow: string; pill: string }> = {
+  // Ultra-premium glowing color schemes for glass cards matching the screenshot exactly
+  const colorMap: Record<string, { bg: string; text: string; border: string; glow: string; pill: string; iconBg: string }> = {
     emerald: {
-      bg: "bg-emerald-50 dark:bg-emerald-500/10",
-      text: "text-emerald-700 dark:text-emerald-400",
-      border: "border-emerald-100 dark:border-emerald-500/20",
-      glow: "shadow-emerald-100 dark:shadow-emerald-950",
-      pill: "bg-emerald-100/60 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300"
+      bg: "from-emerald-500/10 to-transparent",
+      text: "text-emerald-400",
+      border: "border-emerald-500/20 hover:border-emerald-500/40",
+      glow: "shadow-[0_0_20px_rgba(16,185,129,0.25)]",
+      pill: "bg-emerald-500/10 text-emerald-300 border-emerald-500/20",
+      iconBg: "bg-emerald-950/50 text-emerald-400 border-emerald-500/30"
     },
     blue: {
-      bg: "bg-blue-50 dark:bg-blue-500/10",
-      text: "text-blue-700 dark:text-blue-400",
-      border: "border-blue-100 dark:border-blue-500/20",
-      glow: "shadow-blue-100 dark:shadow-blue-950",
-      pill: "bg-blue-100/60 dark:bg-blue-500/20 text-blue-800 dark:text-blue-300"
+      bg: "from-blue-500/10 to-transparent",
+      text: "text-blue-400",
+      border: "border-blue-500/20 hover:border-blue-500/40",
+      glow: "shadow-[0_0_20px_rgba(59,130,246,0.25)]",
+      pill: "bg-blue-500/10 text-blue-300 border-blue-500/20",
+      iconBg: "bg-blue-950/50 text-blue-400 border-blue-500/30"
     },
     indigo: {
-      bg: "bg-indigo-50 dark:bg-indigo-500/10",
-      text: "text-indigo-700 dark:text-indigo-400",
-      border: "border-indigo-100 dark:border-indigo-500/20",
-      glow: "shadow-indigo-100 dark:shadow-indigo-950",
-      pill: "bg-indigo-100/60 dark:bg-indigo-500/20 text-indigo-800 dark:text-indigo-300"
+      bg: "from-indigo-500/10 to-transparent",
+      text: "text-indigo-400",
+      border: "border-indigo-500/20 hover:border-indigo-500/40",
+      glow: "shadow-[0_0_20px_rgba(99,102,241,0.25)]",
+      pill: "bg-indigo-500/10 text-indigo-300 border-indigo-500/20",
+      iconBg: "bg-indigo-950/50 text-indigo-400 border-indigo-500/30"
     },
     violet: {
-      bg: "bg-violet-50 dark:bg-violet-500/10",
-      text: "text-violet-700 dark:text-violet-400",
-      border: "border-violet-100 dark:border-violet-500/20",
-      glow: "shadow-violet-100 dark:shadow-violet-950",
-      pill: "bg-violet-100/60 dark:bg-violet-500/20 text-violet-800 dark:text-violet-300"
+      bg: "from-violet-500/10 to-transparent",
+      text: "text-violet-400",
+      border: "border-violet-500/20 hover:border-violet-500/40",
+      glow: "shadow-[0_0_20px_rgba(139,92,246,0.25)]",
+      pill: "bg-violet-500/10 text-violet-300 border-violet-500/20",
+      iconBg: "bg-violet-950/50 text-violet-400 border-violet-500/30"
     },
     purple: {
-      bg: "bg-purple-50 dark:bg-purple-500/10",
-      text: "text-purple-700 dark:text-purple-400",
-      border: "border-purple-100 dark:border-purple-500/20",
-      glow: "shadow-purple-100 dark:shadow-purple-950",
-      pill: "bg-purple-100/60 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300"
+      bg: "from-purple-500/10 to-transparent",
+      text: "text-purple-400",
+      border: "border-purple-500/20 hover:border-purple-500/40",
+      glow: "shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+      pill: "bg-purple-500/10 text-purple-300 border-purple-500/20",
+      iconBg: "bg-purple-950/50 text-purple-400 border-purple-500/30"
     },
     rose: {
-      bg: "bg-rose-50 dark:bg-rose-500/10",
-      text: "text-rose-700 dark:text-rose-400",
-      border: "border-rose-100 dark:border-rose-500/20",
-      glow: "shadow-rose-100 dark:shadow-rose-950",
-      pill: "bg-rose-100/60 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300"
+      bg: "from-rose-500/10 to-transparent",
+      text: "text-rose-400",
+      border: "border-rose-500/20 hover:border-rose-500/40",
+      glow: "shadow-[0_0_20px_rgba(244,63,94,0.25)]",
+      pill: "bg-rose-500/10 text-rose-300 border-rose-500/20",
+      iconBg: "bg-rose-950/50 text-rose-400 border-rose-500/30"
     },
     amber: {
-      bg: "bg-amber-50 dark:bg-amber-500/10",
-      text: "text-amber-700 dark:text-amber-400",
-      border: "border-amber-100 dark:border-amber-500/20",
-      glow: "shadow-amber-100 dark:shadow-amber-950",
-      pill: "bg-amber-100/60 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300"
+      bg: "from-amber-500/10 to-transparent",
+      text: "text-amber-400",
+      border: "border-amber-500/20 hover:border-amber-500/40",
+      glow: "shadow-[0_0_20px_rgba(245,158,11,0.25)]",
+      pill: "bg-amber-500/10 text-amber-300 border-amber-500/20",
+      iconBg: "bg-amber-950/50 text-amber-400 border-amber-500/30"
     },
     sky: {
-      bg: "bg-sky-50 dark:bg-sky-500/10",
-      text: "text-sky-700 dark:text-sky-400",
-      border: "border-sky-100 dark:border-sky-500/20",
-      glow: "shadow-sky-100 dark:shadow-sky-950",
-      pill: "bg-sky-100/60 dark:bg-sky-500/20 text-sky-800 dark:text-sky-300"
+      bg: "from-sky-500/10 to-transparent",
+      text: "text-sky-400",
+      border: "border-sky-500/20 hover:border-sky-500/40",
+      glow: "shadow-[0_0_20px_rgba(14,165,233,0.25)]",
+      pill: "bg-sky-500/10 text-sky-300 border-sky-500/20",
+      iconBg: "bg-sky-950/50 text-sky-400 border-sky-500/30"
     },
     pink: {
-      bg: "bg-pink-50 dark:bg-pink-500/10",
-      text: "text-pink-700 dark:text-pink-400",
-      border: "border-pink-100 dark:border-pink-500/20",
-      glow: "shadow-pink-100 dark:shadow-pink-950",
-      pill: "bg-pink-100/60 dark:bg-pink-500/20 text-pink-800 dark:text-pink-300"
+      bg: "from-pink-500/10 to-transparent",
+      text: "text-pink-400",
+      border: "border-pink-500/20 hover:border-pink-500/40",
+      glow: "shadow-[0_0_20px_rgba(236,72,153,0.25)]",
+      pill: "bg-pink-500/10 text-pink-300 border-pink-500/20",
+      iconBg: "bg-pink-950/50 text-pink-400 border-pink-500/30"
     },
     cyan: {
-      bg: "bg-cyan-50 dark:bg-cyan-500/10",
-      text: "text-cyan-700 dark:text-cyan-400",
-      border: "border-cyan-100 dark:border-cyan-500/20",
-      glow: "shadow-cyan-100 dark:shadow-cyan-950",
-      pill: "bg-cyan-100/60 dark:bg-cyan-500/20 text-cyan-800 dark:text-cyan-300"
+      bg: "from-cyan-500/10 to-transparent",
+      text: "text-cyan-400",
+      border: "border-cyan-500/20 hover:border-cyan-500/40",
+      glow: "shadow-[0_0_20px_rgba(6,182,212,0.25)]",
+      pill: "bg-cyan-500/10 text-cyan-300 border-cyan-500/20",
+      iconBg: "bg-cyan-950/50 text-cyan-400 border-cyan-500/30"
     },
     teal: {
-      bg: "bg-teal-50 dark:bg-teal-500/10",
-      text: "text-teal-700 dark:text-teal-400",
-      border: "border-teal-100 dark:border-teal-500/20",
-      glow: "shadow-teal-100 dark:shadow-teal-950",
-      pill: "bg-teal-100/60 dark:bg-teal-500/20 text-teal-800 dark:text-teal-300"
+      bg: "from-teal-500/10 to-transparent",
+      text: "text-teal-400",
+      border: "border-teal-500/20 hover:border-teal-500/40",
+      glow: "shadow-[0_0_20px_rgba(20,184,166,0.25)]",
+      pill: "bg-teal-500/10 text-teal-300 border-teal-500/20",
+      iconBg: "bg-teal-950/50 text-teal-400 border-teal-500/30"
     },
     orange: {
-      bg: "bg-orange-50 dark:bg-orange-500/10",
-      text: "text-orange-700 dark:text-orange-400",
-      border: "border-orange-100 dark:border-orange-500/20",
-      glow: "shadow-orange-100 dark:shadow-orange-950",
-      pill: "bg-orange-100/60 dark:bg-orange-500/20 text-orange-800 dark:text-orange-300"
+      bg: "from-orange-500/10 to-transparent",
+      text: "text-orange-400",
+      border: "border-orange-500/20 hover:border-orange-500/40",
+      glow: "shadow-[0_0_20px_rgba(249,115,22,0.25)]",
+      pill: "bg-orange-500/10 text-orange-300 border-orange-500/20",
+      iconBg: "bg-orange-950/50 text-orange-400 border-orange-500/30"
     },
     red: {
-      bg: "bg-red-50 dark:bg-red-500/10",
-      text: "text-red-700 dark:text-red-400",
-      border: "border-red-100 dark:border-red-500/20",
-      glow: "shadow-red-100 dark:shadow-red-950",
-      pill: "bg-red-100/60 dark:bg-red-500/20 text-red-800 dark:text-red-300"
+      bg: "from-red-500/10 to-transparent",
+      text: "text-red-400",
+      border: "border-red-500/20 hover:border-red-500/40",
+      glow: "shadow-[0_0_20px_rgba(239,68,68,0.25)]",
+      pill: "bg-red-500/10 text-red-300 border-red-500/20",
+      iconBg: "bg-red-950/50 text-red-400 border-red-500/30"
     }
   };
 
@@ -116,65 +129,68 @@ export default function TopicCard({ topic, onSelect, learnedCount, isCompleted, 
     <motion.div
       id={`topic-card-${topic.id}`}
       layoutId={`topic-card-container-${topic.id}`}
-      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      whileHover={{ y: -6, transition: { duration: 0.2 } }}
       animate={isHighlighted ? { scale: [1, 1.03, 1], rotate: [0, 0.5, -0.5, 0] } : {}}
       transition={isHighlighted ? { repeat: 1, duration: 0.5 } : {}}
       onClick={() => onSelect(topic)}
-      className={`group relative cursor-pointer flex flex-col bg-white dark:bg-gray-900 border rounded-2xl p-5 hover:shadow-xl dark:hover:shadow-black/40 transition-all duration-300 overflow-hidden ${
+      className={`group relative cursor-pointer flex flex-col rounded-2xl p-5 transition-all duration-300 overflow-hidden premium-glass premium-glass-hover premium-glass-shimmer ${
         isHighlighted
-          ? "border-amber-500 dark:border-amber-400 ring-4 ring-amber-500/30 scale-[1.03] shadow-lg shadow-amber-500/20 z-10"
-          : "border-gray-150 dark:border-gray-800 hover:border-amber-400/80 dark:hover:border-amber-500/60"
+          ? "border-[#ffd700] ring-4 ring-[#ffd700]/30 scale-[1.03] shadow-lg shadow-[#ffd700]/20 z-10"
+          : ""
       }`}
     >
-      {/* Background Subtle Gradient Glow */}
-      <div className={`absolute top-0 right-0 w-24 h-24 rounded-full filter blur-2xl opacity-15 ${scheme.bg} transition-all duration-300 group-hover:scale-150`} />
+      {/* Dynamic Background subtle glowing gradient */}
+      <div className={`absolute top-0 right-0 w-32 h-32 rounded-full filter blur-3xl opacity-10 bg-gradient-to-br ${scheme.bg} transition-all duration-300 group-hover:scale-150`} />
 
       {/* Card Header */}
       <div className="flex justify-between items-start mb-4">
-        <div className={`p-2.5 rounded-xl border ${scheme.border} ${scheme.bg} ${scheme.text} transition-all duration-300 group-hover:scale-105`}>
+        {/* Glow-highlighted Theme Icon */}
+        <div className={`p-3 rounded-xl border ${scheme.iconBg} ${scheme.glow} transition-all duration-300 group-hover:scale-110`}>
           <TopicIcon name={topic.icon} className="w-5 h-5 font-bold" />
         </div>
         
+        {/* Progress labels */}
         <div className="flex items-center gap-1.5">
           {isCompleted && (
-            <span className="flex items-center text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-full text-[10px] font-medium border border-emerald-100 dark:border-emerald-500/20">
+            <span className="flex items-center text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded-full text-[10px] font-extrabold border border-emerald-500/30 shadow-sm">
               <CheckCircle2 className="w-3 h-3 mr-1" /> Checked
             </span>
           )}
-          <span className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-800/60 px-2.5 py-0.5 rounded-full border border-gray-100 dark:border-gray-800/80">
-            {learnedCount}/{totalVocab} Vocab
+          <span className="text-[10px] font-black tracking-wider text-gray-200 bg-slate-900/60 px-2.5 py-1 rounded-lg border border-[#ffd700]/20 uppercase shadow-sm flex items-center gap-1">
+            <span className="gold-white-gradient-text">{learnedCount}/{totalVocab}</span>
+            <span className="text-[8px] text-gray-400 font-bold ml-0.5">Vocab</span>
           </span>
         </div>
       </div>
 
-      {/* Title */}
-      <h3 className="text-base font-bold text-gray-900 dark:text-gray-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 tracking-tight transition-colors duration-200 mb-2">
+      {/* Card Title */}
+      <h3 className="text-base font-extrabold text-white group-hover:text-[#ffd700] tracking-tight transition-colors duration-200 mb-2 glass-text-shadow">
         {topic.title}
       </h3>
 
-      {/* Subtypes/Question types list */}
+      {/* Subtopic Chips - Glass style */}
       <div className="flex flex-wrap gap-1.5 mb-5 flex-grow">
         {topic.questionTypes.slice(0, 3).map((type, idx) => (
           <span
             key={idx}
-            className="text-[10.5px] font-medium text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/40 border border-gray-100 dark:border-gray-800/80 rounded-lg px-2 py-0.5"
+            className="text-[10.5px] font-bold text-gray-200 px-2.5 py-1 rounded-lg premium-chip-glass"
           >
             {type}
           </span>
         ))}
         {topic.questionTypes.length > 3 && (
-          <span className="text-[10.5px] font-semibold text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-800/40 border border-gray-100 dark:border-gray-800/80 rounded-lg px-2 py-0.5">
+          <span className="text-[10.5px] font-extrabold text-[#ffd700]/90 bg-[#ffd700]/10 border border-[#ffd700]/30 rounded-lg px-2.5 py-1 premium-chip-glass">
             +{topic.questionTypes.length - 3} more
           </span>
         )}
       </div>
 
-      {/* Card Footer Button */}
-      <div className="flex items-center justify-between pt-3 border-t border-gray-50 dark:border-gray-800/80 group-hover:border-amber-100 dark:group-hover:border-amber-900/40 transition-colors">
-        <span className="text-xs font-semibold text-gray-400 dark:text-gray-500 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+      {/* Practice Workbench footer button - matching prompt perfectly */}
+      <div className="flex items-center justify-between pt-3.5 border-t border-white/5 group-hover:border-[#ffd700]/20 transition-colors">
+        <span className="text-xs font-bold text-gray-400 group-hover:text-[#ffd700] transition-colors">
           Practice workbench
         </span>
-        <div className="p-1 rounded-lg bg-gray-50 dark:bg-gray-800/60 group-hover:bg-amber-50 dark:group-hover:bg-amber-500/10 group-hover:text-amber-700 dark:group-hover:text-amber-400 text-gray-400 dark:text-gray-500 transition-all">
+        <div className="p-1.5 rounded-xl bg-white/5 border border-white/10 group-hover:bg-[#ffd700]/10 group-hover:border-[#ffd700]/30 group-hover:text-[#ffd700] text-gray-400 transition-all">
           <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
         </div>
       </div>

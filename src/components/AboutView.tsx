@@ -44,8 +44,8 @@ export default function AboutView({ onBack }: AboutViewProps) {
         Back to Dashboard
       </button>
 
-      {/* Main card - Dark Navy background (#0b1329), gold accents (#ffd700), white text */}
-      <div className="bg-[#0b1329] border border-[#ffd700]/30 rounded-3xl overflow-hidden shadow-2xl relative">
+      {/* Main card - Premium Luxury Glass Plate */}
+      <div className="rounded-3xl overflow-hidden premium-glass relative">
         {/* Top gold ambient line */}
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-[#ffd700] to-transparent shadow-[0_0_15px_4px_rgba(255,215,0,0.3)]" />
 
@@ -54,11 +54,11 @@ export default function AboutView({ onBack }: AboutViewProps) {
           <div className="w-16 h-16 bg-gradient-to-tr from-[#ffd700] to-amber-500 rounded-2xl flex items-center justify-center text-[#0b1329] shadow-lg shadow-[#ffd700]/10 mb-4 transform hover:rotate-6 transition-transform duration-300">
             <BookOpen className="w-9 h-9 font-bold" />
           </div>
-          <h2 className="text-3xl font-extrabold text-white tracking-tight mb-1">
+          <h2 className="text-3xl font-extrabold text-white tracking-tight mb-1 glass-text-shadow">
             IELTS Speaking Master
           </h2>
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-[11px] font-black uppercase tracking-widest bg-[#ffd700]/10 border border-[#ffd700]/30 text-[#ffd700] px-2.5 py-0.5 rounded-full">
+            <span className="text-[11px] font-black uppercase tracking-widest bg-[#ffd700]/15 border border-[#ffd700]/30 text-[#ffd700] px-2.5 py-0.5 rounded-full">
               Version v1.2
             </span>
           </div>
@@ -68,7 +68,7 @@ export default function AboutView({ onBack }: AboutViewProps) {
         </div>
 
         {/* Sub-Navigation Tabs */}
-        <div className="bg-slate-950/50 border-b border-[#ffd700]/10 px-6 py-2.5 flex flex-wrap justify-center gap-2">
+        <div className="bg-[#0b1329]/60 border-b border-[#ffd700]/15 px-6 py-2.5 flex flex-wrap justify-center gap-2">
           {[
             { id: "about", label: "Developer & App Info", icon: Info },
             { id: "privacy", label: "Privacy Policy", icon: ShieldCheck },
@@ -98,7 +98,7 @@ export default function AboutView({ onBack }: AboutViewProps) {
           {activeSubTab === "about" && (
             <div className="space-y-8 animate-fade-in">
               {/* Dev Profile Section */}
-              <div className="flex flex-col md:flex-row items-center md:items-start gap-6 bg-slate-950/30 p-6 rounded-2xl border border-[#ffd700]/10">
+              <div className="flex flex-col md:flex-row items-center md:items-start gap-6 p-6 rounded-2xl premium-glass">
                 <div className="w-20 h-20 bg-slate-900 border-2 border-[#ffd700] rounded-full flex items-center justify-center text-3xl shadow-md text-[#ffd700]">
                   👨‍💻
                 </div>
@@ -158,7 +158,7 @@ export default function AboutView({ onBack }: AboutViewProps) {
               {/* Grid: App Info & Tech Stack */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Features */}
-                <div className="bg-slate-950/20 p-5 rounded-2xl border border-gray-800 space-y-3.5">
+                <div className="p-5 rounded-2xl premium-glass space-y-3.5">
                   <h4 className="text-sm font-bold text-[#ffd700] uppercase tracking-wider flex items-center gap-2">
                     <Sparkles className="w-4 h-4" /> Core App Features
                   </h4>
@@ -187,7 +187,7 @@ export default function AboutView({ onBack }: AboutViewProps) {
                 </div>
 
                 {/* Tech Stack */}
-                <div className="bg-slate-950/20 p-5 rounded-2xl border border-gray-800 space-y-3.5">
+                <div className="p-5 rounded-2xl premium-glass space-y-3.5">
                   <h4 className="text-sm font-bold text-[#ffd700] uppercase tracking-wider flex items-center gap-2">
                     <Cpu className="w-4 h-4" /> Technical Blueprint
                   </h4>
@@ -200,7 +200,7 @@ export default function AboutView({ onBack }: AboutViewProps) {
                       { name: "Firebase", desc: "Secure Storage" },
                       { name: "Tailwind CSS", desc: "Responsive Style" }
                     ].map((tech, i) => (
-                      <div key={i} className="bg-slate-950/40 p-3 rounded-xl border border-gray-800/60">
+                      <div key={i} className="p-3 rounded-xl premium-chip-glass">
                         <div className="text-xs font-bold text-white">{tech.name}</div>
                         <div className="text-[10px] text-gray-400">{tech.desc}</div>
                       </div>

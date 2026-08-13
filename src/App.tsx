@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import TopicCard from "./components/TopicCard";
 import TopicPracticeWorkspace from "./components/TopicPracticeWorkspace";
 import AboutView from "./components/AboutView";
+import { useTheme } from "./context/ThemeContext";
 import {
   Search,
   BookOpen,
@@ -22,21 +23,13 @@ import { motion, AnimatePresence } from "motion/react";
 type FilterGroup = "all" | "nature_travel" | "people_life" | "career_edu" | "society_personal";
 
 export default function App() {
+  const { isDark, toggleTheme } = useTheme();
+
   // Navigation state
   const [selectedTopic, setSelectedTopic] = useState<IELTSTopic | null>(null);
   const [initialQuestion, setInitialQuestion] = useState<string>("");
   const [showAbout, setShowAbout] = useState<boolean>(false);
   
-  // Theme state (loaded from localStorage, defaults to light)
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    try {
-      const stored = localStorage.getItem("ielts_master_theme");
-      return stored === "dark";
-    } catch {
-      return false;
-    }
-  });
-
   // Progress & Stats states (loaded from localStorage)
   const [learnedVocabIds, setLearnedVocabIds] = useState<string[]>([]);
   const [evaluationScores, setEvaluationScores] = useState<number[]>([]);
@@ -61,17 +54,6 @@ export default function App() {
     setInitialQuestion(randomQuestion);
   };
 
-  const toggleTheme = () => {
-    setIsDark((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem("ielts_master_theme", next ? "dark" : "light");
-      } catch (err) {
-        console.error(err);
-      }
-      return next;
-    });
-  };
 
 
   // Load progress on mount
@@ -192,7 +174,15 @@ export default function App() {
   };
 
   return (
-    <div id="ielts-app" className={`min-h-screen ${isDark ? "dark bg-gray-950 text-gray-100" : "bg-gray-50/50 text-gray-800"} flex flex-col font-sans selection:bg-amber-100 selection:text-amber-900 transition-colors duration-300`}>
+    <div 
+      id="ielts-app" 
+      className="min-h-screen bg-[#0b1329] text-gray-100 flex flex-col font-sans relative overflow-hidden selection:bg-[#ffd700]/30 selection:text-[#ffd700] transition-colors duration-300"
+    >
+      {/* Decorative premium ambient glow spheres in background */}
+      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-violet-600/10 blur-[120px] pointer-events-none z-0" />
+      <div className="absolute top-[30%] right-[-10%] w-[600px] h-[600px] rounded-full bg-indigo-500/10 blur-[130px] pointer-events-none z-0" />
+      <div className="absolute bottom-[-10%] left-[20%] w-[500px] h-[500px] rounded-full bg-[#ffd700]/5 blur-[120px] pointer-events-none z-0" />
+
       {/* Persistent App Header */}
       <Header 
         stats={getStats()} 
@@ -211,7 +201,7 @@ export default function App() {
 
 
       {/* Main Body */}
-      <main className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+      <main className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full relative z-10">
         <AnimatePresence mode="wait">
           {showAbout ? (
             <AboutView key="about-view" onBack={() => setShowAbout(false)} />
@@ -223,63 +213,93 @@ export default function App() {
               exit={{ opacity: 0 }}
               className="space-y-8"
             >
-              {/* Hero Banner Section */}
-              <div className="bg-gradient-to-br from-amber-500/10 via-amber-600/5 to-transparent dark:from-amber-500/5 dark:via-transparent border border-amber-500/10 dark:border-amber-500/15 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden transition-colors">
-                <div className="space-y-3 max-w-2xl">
-                  <span className="text-xs font-bold text-amber-700 dark:text-amber-400 bg-amber-100/80 dark:bg-amber-500/10 border border-amber-200/50 dark:border-amber-500/20 px-3 py-1 rounded-full uppercase tracking-wider w-fit block">
-                    Interactive Study Companion
+              {/* Hero Banner Section with 3 Glass Cards as requested */}
+              <div className="relative rounded-3xl premium-glass p-6 sm:p-8 overflow-hidden">
+                <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-[#ffd700]/5 blur-3xl" />
+                <div className="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl" />
+
+                <div className="mb-8 space-y-3 max-w-4xl">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-black tracking-widest text-[#ffd700] bg-[#ffd700]/10 border border-[#ffd700]/30 px-3 py-1 rounded-full uppercase">
+                    ✦ Interactive Study Companion
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-                    Master the 20 IELTS Speaking Topics
+                  <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                    Master the <span className="gold-white-gradient-text drop-shadow-[0_0_15px_rgba(255,215,0,0.35)]">20</span> IELTS Speaking Topics
                   </h2>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed font-normal">
+                  <p className="text-sm text-gray-300 leading-relaxed max-w-3xl font-medium">
                     Designed around the official IELTS master framework. Study universal vocabulary words, natural idioms, and quick lexical upgrades. Practice writing or speaking, and get an instantaneous band assessment powered by our expert Gemini AI Coach.
                   </p>
                 </div>
-                
-                {/* Visual Widget info */}
-                <div className="bg-white dark:bg-gray-900 p-5 border border-gray-150 dark:border-gray-800 rounded-2xl shadow-sm flex items-start gap-4 flex-shrink-0 md:max-w-xs transition-colors">
-                  <div className="p-2.5 bg-gradient-to-tr from-amber-400 to-amber-600 rounded-xl text-white">
-                    <Award className="w-5 h-5" />
+
+                {/* 3 Premium Glass Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {/* Glass Card 1: Official Criteria */}
+                  <div className="group/hero premium-glass premium-glass-hover premium-glass-shimmer rounded-2xl p-5 transition-all duration-300 cursor-pointer">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="p-2.5 bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 rounded-xl group-hover/hero:scale-110 transition-transform">
+                        <Award className="w-5 h-5" />
+                      </div>
+                      <h4 className="text-xs font-black text-white uppercase tracking-wider glass-text-shadow">Official Criteria</h4>
+                    </div>
+                    <p className="text-xs text-gray-400 leading-relaxed font-semibold">
+                      Evaluated on <strong className="text-gray-200">Fluency & Coherence</strong>, <strong className="text-gray-200">Lexical Resource</strong>, and <strong className="text-gray-200">Grammar Accuracy</strong> guidelines to ensure a flawless presentation.
+                    </p>
                   </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider mb-1">Official Criteria</h4>
-                    <p className="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed font-medium">
-                      Evaluated on **Fluency & Coherence**, **Lexical Resource**, and **Grammar Accuracy** guidelines to ensure a flawless presentation.
+
+                  {/* Glass Card 2: Master Topics */}
+                  <div className="group/hero premium-glass premium-glass-hover premium-glass-shimmer rounded-2xl p-5 transition-all duration-300 cursor-pointer">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="p-2.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl group-hover/hero:scale-110 transition-transform">
+                        <BookOpen className="w-5 h-5" />
+                      </div>
+                      <h4 className="text-xs font-black text-white uppercase tracking-wider glass-text-shadow">Master Topics</h4>
+                    </div>
+                    <p className="text-xs text-gray-400 leading-relaxed font-semibold">
+                      Designed around the official IELTS master framework. Study universal vocabulary words, natural idioms, and quick lexical upgrades.
+                    </p>
+                  </div>
+
+                  {/* Glass Card 3: Instant Band Assessment */}
+                  <div className="group/hero premium-glass premium-glass-hover premium-glass-shimmer rounded-2xl p-5 transition-all duration-300 cursor-pointer">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="p-2.5 bg-[#ffd700]/10 border border-[#ffd700]/20 text-[#ffd700] rounded-xl group-hover/hero:scale-110 transition-transform">
+                        <Sparkles className="w-5 h-5" />
+                      </div>
+                      <h4 className="text-xs font-black text-white uppercase tracking-wider glass-text-shadow">Instant Band Assessment</h4>
+                    </div>
+                    <p className="text-xs text-gray-400 leading-relaxed font-semibold">
+                      Practice writing or speaking, and get an instantaneous band assessment powered by our expert Gemini AI Coach.
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Toolbar: Search and Filter Tabs */}
-              <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between bg-white dark:bg-gray-900 p-4 rounded-2xl border border-gray-150 dark:border-gray-800 shadow-sm transition-colors">
-                <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center flex-1 max-w-xl">
-                  {/* Search Bar */}
-                  <div className="relative flex-1">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
-                    <input
-                      id="search-topics-input"
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search topics, questions, or vocabulary..."
-                      className="w-full bg-gray-50/50 dark:bg-gray-950/40 border border-gray-200 dark:border-gray-800 rounded-xl pl-9 pr-4 py-2.5 text-sm focus:border-amber-400 dark:focus:border-amber-500 focus:bg-white dark:focus:bg-gray-900 focus:ring-2 focus:ring-amber-400/10 dark:focus:ring-amber-500/10 outline-none transition-all placeholder:text-gray-400 dark:placeholder:text-gray-500 text-gray-800 dark:text-gray-200"
-                    />
-                  </div>
+              {/* Toolbar: Search and Filter Tabs (Integrated matching screenshot) */}
+              <div className="flex flex-col xl:flex-row gap-4 items-stretch xl:items-center justify-between p-4 rounded-2xl premium-glass transition-all duration-300">
+                {/* Search Bar with Glass Style */}
+                <div className="relative flex-1 max-w-md">
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-400" />
+                  <input
+                    id="search-topics-input"
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search topics, questions, or vocabulary..."
+                    className="w-full bg-[#0b1329]/70 border border-white/15 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:border-[#ffd700] focus:bg-[#0b1329]/90 focus:ring-2 focus:ring-[#ffd700]/20 outline-none transition-all placeholder:text-gray-400 text-white shadow-inner"
+                  />
+                </div>
 
-                  {/* Random Topic Button */}
+                {/* Domain Group Filter Tabs (Scrollable) */}
+                <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1 xl:pb-0">
+                  {/* Random Topic Tab Trigger Button */}
                   <button
-                    id="random-topic-btn"
+                    id="random-topic-tab-btn"
                     onClick={selectRandomTopic}
-                    className="flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-xs font-bold rounded-xl shadow-md shadow-amber-500/10 transition-all cursor-pointer whitespace-nowrap active:scale-95"
-                    title="Select a random topic to practice"
+                    className="flex items-center justify-center gap-1.5 px-4 py-2 bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 hover:text-white text-xs font-black rounded-xl border border-purple-500/40 transition-all cursor-pointer whitespace-nowrap shadow-md shadow-purple-500/10 active:scale-95"
+                    title="Select a random topic to practice instantly!"
                   >
                     <span>🎲 Random Topic</span>
                   </button>
-                </div>
 
-                {/* Domain Group Filter Tabs */}
-                <div className="flex flex-wrap gap-1.5 overflow-x-auto scrollbar-none">
                   {[
                     { id: "all", label: "All Topics" },
                     { id: "nature_travel", label: "Nature & Travel" },
@@ -291,10 +311,10 @@ export default function App() {
                       key={group.id}
                       id={`filter-tab-${group.id}`}
                       onClick={() => setActiveFilterGroup(group.id as FilterGroup)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                      className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                         activeFilterGroup === group.id
-                          ? "bg-amber-500 dark:bg-amber-600 text-white shadow-sm shadow-amber-500/10"
-                          : "bg-gray-50 dark:bg-gray-850 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-150 dark:border-gray-800 hover:border-gray-200 dark:hover:border-gray-700"
+                          ? "bg-[#ffd700]/25 border border-[#ffd700] text-[#ffd700] shadow-[0_0_20px_rgba(255,215,0,0.3)] font-black scale-[1.02]"
+                          : "premium-chip-glass text-gray-300"
                       }`}
                     >
                       {group.label}
@@ -304,7 +324,7 @@ export default function App() {
               </div>
 
 
-              {/* Grid of Topics */}
+              {/* Grid of Topics - 4 columns per row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <AnimatePresence mode="popLayout">
                   {getFilteredTopics().map((topic) => (
@@ -325,10 +345,10 @@ export default function App() {
 
               {/* Empty state when search yields nothing */}
               {getFilteredTopics().length === 0 && (
-                <div className="text-center py-16 bg-white dark:bg-gray-900 border border-gray-150 dark:border-gray-800 rounded-2xl space-y-3 transition-colors">
-                  <Layers className="w-10 h-10 text-gray-300 dark:text-gray-600 mx-auto" />
-                  <h4 className="text-base font-bold text-gray-800 dark:text-gray-200">No IELTS Topics Found</h4>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 max-w-xs mx-auto font-normal">
+                <div className="text-center py-16 bg-[#0b1329]/40 border border-white/10 backdrop-blur-xl rounded-2xl space-y-3 transition-all">
+                  <Layers className="w-10 h-10 text-gray-500 mx-auto" />
+                  <h4 className="text-base font-bold text-white">No IELTS Topics Found</h4>
+                  <p className="text-xs text-gray-400 max-w-xs mx-auto font-normal">
                     Try adjusting your search criteria or clearing your filters to see the topics list.
                   </p>
                   <button
@@ -336,7 +356,7 @@ export default function App() {
                       setSearchQuery("");
                       setActiveFilterGroup("all");
                     }}
-                    className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 bg-amber-50 dark:bg-amber-500/10 hover:bg-amber-100 dark:hover:bg-amber-500/20 px-3 py-1.5 rounded-lg border border-amber-200 dark:border-amber-500/20 transition-colors cursor-pointer"
+                    className="text-xs font-black text-[#ffd700] hover:text-[#ffd700]/80 bg-[#ffd700]/10 hover:bg-[#ffd700]/20 px-3.5 py-2 rounded-xl border border-[#ffd700]/20 transition-colors cursor-pointer"
                   >
                     Reset Search & Filters
                   </button>
@@ -369,54 +389,54 @@ export default function App() {
       </main>
 
       {/* Educational Footer */}
-      <footer id="ielts-footer" className="bg-white dark:bg-gray-900 border-t border-gray-150 dark:border-gray-800 py-10 mt-16 transition-colors duration-300">
+      <footer id="ielts-footer" className="bg-[#0b1329]/90 border-t border-white/10 py-10 mt-16 transition-colors duration-300 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Column 1 */}
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <span className="p-1 bg-amber-500 text-white rounded-lg text-xs font-bold font-mono">IELTS</span>
-                <span className="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider">Speaking Framework</span>
+                <span className="p-1.5 bg-[#ffd700] text-[#0b1329] rounded-lg text-xs font-black font-mono">IELTS</span>
+                <span className="text-xs font-black text-white uppercase tracking-widest">Speaking Framework</span>
               </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed font-normal">
+              <p className="text-xs text-gray-400 leading-relaxed font-normal">
                 An active vocabulary builder and simulator covering all 20 essential domains requested under the general IELTS Speaking master parameters, fully prepared for study on any desktop or mobile screen.
               </p>
             </div>
 
             {/* Column 2 */}
             <div className="space-y-3">
-              <h4 className="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider">Evaluation Benchmarks</h4>
-              <ul className="text-xs text-gray-500 dark:text-gray-400 space-y-1 font-sans">
-                <li>• **Fluency & Coherence**: Continuity, cohesion, logic.</li>
-                <li>• **Lexical Resource**: Vocabulary range, precise synonyms, idioms.</li>
-                <li>• **Grammar Range & Accuracy**: Multi-clause, compound structures.</li>
-                <li>• **Pronunciation**: Word/phrase stress, natural chunking.</li>
+              <h4 className="text-xs font-black text-white uppercase tracking-widest">Evaluation Benchmarks</h4>
+              <ul className="text-xs text-gray-400 space-y-1 font-sans">
+                <li>• <strong className="text-gray-200">Fluency & Coherence</strong>: Continuity, cohesion, logic.</li>
+                <li>• <strong className="text-gray-200">Lexical Resource</strong>: Vocabulary range, precise synonyms, idioms.</li>
+                <li>• <strong className="text-gray-200">Grammar Range & Accuracy</strong>: Multi-clause, compound structures.</li>
+                <li>• <strong className="text-gray-200">Pronunciation</strong>: Word/phrase stress, natural chunking.</li>
               </ul>
             </div>
 
             {/* Column 3 */}
             <div className="space-y-3">
-              <h4 className="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider">Practice Protocol</h4>
-              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed font-normal">
+              <h4 className="text-xs font-black text-white uppercase tracking-widest">Practice Protocol</h4>
+              <p className="text-xs text-gray-400 leading-relaxed font-normal">
                 To maximize your scores, avoid beating around the bush. State your core argument directly in the first sentence, utilize 1-2 key collocations or universal idioms, and expand with clear, concrete personal examples.
               </p>
             </div>
           </div>
 
-          <div className="border-t border-gray-100 dark:border-gray-800 pt-6 mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400 dark:text-gray-500">
+          <div className="border-t border-white/5 pt-6 mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
             <p>&copy; 2026 IELTS Speaking Master Framework. All rights reserved.</p>
             <div className="flex gap-4">
-              <span className="hover:text-gray-600 dark:hover:text-gray-300 cursor-pointer">Official Guidelines</span>
-              <span className="hover:text-gray-600 dark:hover:text-gray-300 cursor-pointer">Secrets Panel</span>
-              <span className="hover:text-gray-600 dark:hover:text-gray-300 cursor-pointer">Developer Log</span>
+              <span className="hover:text-white cursor-pointer transition-colors">Official Guidelines</span>
+              <span className="hover:text-white cursor-pointer transition-colors">Secrets Panel</span>
+              <span className="hover:text-white cursor-pointer transition-colors">Developer Log</span>
             </div>
           </div>
         </div>
       </footer>
 
       {/* Developer Credit Footer */}
-      <footer id="developer-credit-footer" className="bg-slate-950 text-white py-6 border-t border-amber-500/20 text-center relative z-10 transition-colors duration-300">
-        <div className="max-w-4xl mx-auto px-4 flex flex-col items-center gap-2.5 text-xs text-gray-300/60 hover:text-gray-300/90 transition-all duration-300">
+      <footer id="developer-credit-footer" className="bg-[#0b1329] text-white py-6 border-t border-[#ffd700]/15 text-center relative z-10 transition-colors duration-300">
+        <div className="max-w-4xl mx-auto px-4 flex flex-col items-center gap-2.5 text-xs text-gray-400 hover:text-gray-300 transition-all duration-300">
           <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[13px] sm:text-[14px]">
             <span className="text-[#ffd700] text-sm">✦</span>
             <span className="font-bold text-white/90">Created by Abdushukur</span>
