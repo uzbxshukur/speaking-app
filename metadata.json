@@ -1,6 +1,0 @@
-{
-  "name": "IELTS Speaking Master Framework",
-  "description": "An interactive practice application for the 20 Master IELTS Speaking Topics, equipped with universal vocabulary boosters, idioms, Band 9 replacements, and an automated Gemini AI Coach for real-time grading and model answer generation.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
